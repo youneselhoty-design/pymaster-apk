@@ -24,20 +24,22 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Prepare Preinstalled Android SDK
+        run: |
+          sudo chmod -R a+rwx "$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\nd56f5187479451eabf01fb78af6dfcb131a6481e\n" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
 
       - name: Create Android Project
         run: |
           mkdir -p build_app/www
-          if [ -f "index.html" ]; then
-            cp index.html build_app/www/index.html
-          elif [ -f "python-course.html" ]; then
-            cp python-course.html build_app/www/index.html
-          else
-            echo "index.html not found!"
+          HTML_FILE=$(find . -maxdepth 2 -iname "*.html" ! -path "./build_app/*" | head -n 1)
+          if [ -z "$HTML_FILE" ]; then
+            echo "ERROR: index.html not found! Please upload index.html to the repository."
             exit 1
           fi
+          cp "$HTML_FILE" build_app/www/index.html
           cd build_app
           npm init -y
           npm install @capacitor/core@6.0.0 @capacitor/cli@6.0.0 @capacitor/android@6.0.0
@@ -50,6 +52,7 @@ jobs:
           EOF
           npx cap add android
           npx cap sync android
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
       - name: Generate Neon Python Android Icons
         run: |
@@ -217,6 +220,9 @@ jobs:
           for (const d of densities) {
             const dir = path.join(resDir, d.folder);
             fs.mkdirSync(dir, { recursive: true });
+            for (const f of fs.readdirSync(dir)) {
+              if (f.startsWith("ic_launcher")) fs.unlinkSync(path.join(dir, f));
+            }
             fs.writeFileSync(path.join(dir, "ic_launcher.png"), encodePNG(d.size, renderRGBA(d.size, "square")));
             fs.writeFileSync(path.join(dir, "ic_launcher_round.png"), encodePNG(d.size, renderRGBA(d.size, "round")));
             fs.writeFileSync(path.join(dir, "ic_launcher_foreground.png"), encodePNG(d.fg, renderRGBA(d.fg, "fg")));
