@@ -2,2008 +2,2571 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PyMaster | تعلم بايثون</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PyMaster Studio Pro | أكاديمية ومختبر بايثون</title>
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+:root {
+  --bg-main: #070816;
+  --bg-sec: #0f1129;
+  --bg-card: #141738;
+  --bg-elev: #1c204b;
+  --bg-code: #050611;
+  --border: #292f6b;
+  --text-main: #eef0ff;
+  --text-muted: #9aa2ce;
+  --accent: #9d6cff;
+  --accent-2: #00f5d4;
+  --gold: #ffcf4b;
+  --danger: #ff5c7c;
+  --success: #2ee59d;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+body.light {
+  --bg-main: #f2f4fc;
+  --bg-sec: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elev: #eef1fb;
+  --bg-code: #12152b;
+  --border: #d5daf0;
+  --text-main: #1b1e3d;
+  --text-muted: #58608a;
+  --accent: #6336d6;
+  --accent-2: #008f7a;
+  --gold: #b87d00;
+  --danger: #d93054;
+  --success: #0d9662;
+  --shadow: 0 8px 24px rgba(30, 40, 90, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, system-ui, Arial, sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* الشريط العلوي */
+.topbar {
+  background: var(--bg-sec);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  box-shadow: var(--shadow);
+  gap: 10px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-btn {
+  display: none;
+  background: var(--bg-elev);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--accent-2);
+}
+
+.pro-badge {
+  background: linear-gradient(135deg, #9d6cff, #00c4b4);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+
+/* تبويبات سطح المكتب */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-tab {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  background: var(--bg-elev);
+  color: var(--text-main);
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, rgba(157,108,255,0.2), rgba(0,245,212,0.12));
+  color: var(--accent-2);
+  border-color: var(--accent);
+}
+
+.top-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-body{
-    background:#080818;
-    color:#e2e2f0;
-    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
-    line-height:1.8;
-}
-
-header{
-    background:linear-gradient(135deg,#13132b,#1e1e4a);
-    padding:14px 20px;
-    border-bottom:2px solid #2e2e6e;
-    position:sticky;
-    top:0;
-    z-index:100;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-}
-
-.logo{
-    font-size:24px;
-    font-weight:bold;
-    color:#b794ff;
-    cursor:pointer;
-    white-space:nowrap;
-}
-
-.logo span{
-    color:#00f5d4;
-}
-
-.header-btns{
-    display:flex;
-    align-items:center;
-    gap:8px;
-}
-
-.progress-pill{
-    background:#192b3c;
-    border:1px solid #00f5d466;
-    color:#00f5d4;
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:13px;
-    font-weight:bold;
-    white-space:nowrap;
-}
-
-.header-btns button{
-    background:#27275e;
-    color:white;
-    border:1px solid #4444a0;
-    padding:8px 14px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:14px;
-    transition:.2s;
-    font-family:inherit;
-}
-
-.header-btns button:hover{
-    background:#4444b0;
-    transform:translateY(-2px);
-}
-
-.layout{
-    display:flex;
-    min-height:calc(100vh - 66px);
-}
-
-.sidebar{
-    width:300px;
-    background:#0e0e28;
-    border-left:1px solid #22225a;
-    overflow-y:auto;
-    flex-shrink:0;
-    height:calc(100vh - 66px);
-    position:sticky;
-    top:66px;
-    direction:rtl;
-}
-
-.sidebar::-webkit-scrollbar{
-    width:5px;
-}
-
-.sidebar::-webkit-scrollbar-thumb{
-    background:#33337a;
-    border-radius:10px;
-}
-
-.progress-box{
-    margin:14px;
-    padding:16px;
-    background:#151538;
-    border:1px solid #2d2d70;
-    border-radius:14px;
-}
-
-.progress-box-title{
-    display:flex;
-    justify-content:space-between;
-    font-size:13px;
-    color:#c8c8e8;
-    margin-bottom:6px;
-    font-weight:bold;
-}
-
-.best-score-badge{
-    font-size:12px;
-    color:#ffd447;
-    margin-top:8px;
-}
-
-.sidebar h3{
-    padding:10px 16px 8px;
-    color:#7777bb;
-    font-size:13px;
-    letter-spacing:1px;
-}
-
-.lesson-item{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:12px 16px;
-    cursor:pointer;
-    border-right:3px solid transparent;
-    transition:.2s;
-    color:#aab0d0;
-    font-size:14px;
-}
-
-.lesson-item:hover{
-    background:#191940;
-    color:white;
-    border-right-color:#5555cc;
-}
-
-.lesson-item.active{
-    background:#1a1a4a;
-    color:#b794ff;
-    border-right-color:#b794ff;
-    font-weight:bold;
-}
-
-.lesson-item .num{
-    background:#2a2a5e;
-    width:30px;
-    height:30px;
-    border-radius:8px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:12px;
-    flex-shrink:0;
-}
-
-.lesson-item.active .num{
-    background:#b794ff;
-    color:#080818;
-}
-
-.lesson-item.done .num{
-    background:#126e48;
-    color:#65f5b5;
-    font-weight:bold;
-}
-
-.reset-btn{
-    display:block;
-    width:calc(100% - 28px);
-    margin:16px 14px 24px;
-    padding:10px;
-    background:#2a1525;
-    color:#ff8a9e;
-    border:1px solid #6a2540;
-    border-radius:10px;
-    cursor:pointer;
-    font-family:inherit;
-    font-size:13px;
-    transition:.2s;
-}
-
-.reset-btn:hover{
-    background:#4a1c34;
-}
-
-.content{
-    flex:1;
-    padding:28px;
-    max-width:850px;
-}
-
-.card{
-    background:#12123a;
-    border:1px solid #2a2a66;
-    border-radius:18px;
-    padding:26px;
-    margin-bottom:22px;
-}
-
-.card h2{
-    color:#b794ff;
-    margin-bottom:16px;
-    font-size:24px;
-}
-
-.card h3{
-    color:#00f5d4;
-    margin:18px 0 10px;
-    font-size:19px;
-}
-
-.card p{
-    color:#c8c8e0;
-    margin-bottom:12px;
-    font-size:16px;
-}
-
-.card ul{
-    padding-right:20px;
-    margin-bottom:14px;
-}
-
-.card li{
-    color:#b8b8d8;
-    margin-bottom:6px;
-    font-size:15px;
-}
-
-pre{
-    background:#07071a;
-    border:1px solid #25256e;
-    border-radius:12px;
-    padding:20px;
-    margin:14px 0;
-    overflow-x:auto;
-    direction:ltr;
-    text-align:left;
-    font-size:15px;
-    line-height:1.9;
-    position:relative;
-}
-
-pre code{
-    font-family:'Courier New',monospace;
-    color:#65f5b5;
-}
-
-.code-label{
-    position:absolute;
-    top:10px;
-    right:12px;
-    background:#27275e;
-    color:#7777cc;
-    font-size:11px;
-    padding:3px 10px;
-    border-radius:6px;
-}
-
-.output{
-    background:#0a1a12;
-    border:1px solid #1a6a3e;
-    border-radius:12px;
-    padding:16px 20px;
-    margin:12px 0;
-    direction:ltr;
-    text-align:left;
-    font-family:'Courier New',monospace;
-    color:#65f5b5;
-    font-size:15px;
-    white-space:pre-wrap;
-}
-
-.output::before{
-    content:'▶ الناتج:';
-    display:block;
-    color:#34d399;
-    font-size:12px;
-    margin-bottom:8px;
-    direction:rtl;
-    text-align:right;
-    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
-}
-
-.tip{
-    background:#1a1a3a;
-    border-right:4px solid #ffd447;
-    border-radius:10px;
-    padding:16px;
-    margin:14px 0;
-    color:#ffd447;
-    font-size:15px;
-}
-
-.tip::before{
-    content:'💡 ';
-    font-size:18px;
-}
-
-.warning{
-    background:#3a1a1a;
-    border-right:4px solid #ff6b6b;
-    border-radius:10px;
-    padding:16px;
-    margin:14px 0;
-    color:#ff8a8a;
-    font-size:15px;
-}
-
-.warning::before{
-    content:'⚠️ ';
-    font-size:18px;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-    margin:14px 0;
-}
-
-th{
-    background:#222260;
-    color:#b794ff;
-    padding:12px;
-    text-align:right;
-    font-size:14px;
-    border:1px solid #2a2a66;
-}
-
-td{
-    padding:11px 12px;
-    border:1px solid #222255;
-    font-size:14px;
-    color:#c8c8e0;
-}
-
-tr:hover td{
-    background:#16164a;
-}
-
-.exercise{
-    background:#1a1040;
-    border:2px solid #5555cc;
-    border-radius:16px;
-    padding:22px;
-    margin:18px 0;
-}
-
-.exercise h4{
-    color:#7777ff;
-    margin-bottom:12px;
-    font-size:18px;
-}
-
-.exercise p{
-    color:#c8c8e0;
-    margin-bottom:10px;
-}
+.stat-chip {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-chip.xp { color: var(--gold); }
+.stat-chip.streak { color: #ff8c42; }
 
-.exercise .solution{
-    background:#07071a;
-    border:1px solid #25256e;
-    border-radius:10px;
-    padding:18px;
-    margin-top:12px;
-    display:none;
-    direction:ltr;
-    text-align:left;
-    font-family:'Courier New',monospace;
-    color:#65f5b5;
-    font-size:14px;
-    line-height:1.9;
-    white-space:pre-wrap;
+.icon-btn {
+  background: var(--bg-elev);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* الهيكل العام */
+.app-shell {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+/* القائمة الجانبية للدروس */
+.sidebar {
+  width: 310px;
+  background: var(--bg-sec);
+  border-left: 1px solid var(--border);
+  height: calc(100vh - 64px);
+  position: sticky;
+  top: 64px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding-bottom: 24px;
+}
+
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+
+.user-mini-card {
+  margin: 14px;
+  padding: 15px;
+  background: linear-gradient(145deg, var(--bg-card), var(--bg-elev));
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.user-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
 }
-
-.btn-show{
-    background:#3333aa;
-    color:white;
-    border:none;
-    padding:10px 22px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:14px;
-    margin-top:10px;
-    transition:.2s;
-    font-family:inherit;
-}
-
-.btn-show:hover{
-    background:#5555dd;
-}
-
-.tracker-box{
-    background:#101935;
-    border:1px solid #28457a;
-    border-radius:16px;
-    padding:20px;
-    margin:20px 0;
+
+.user-rank {
+  font-size: 12px;
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.pbar {
+  height: 8px;
+  background: rgba(120, 130, 200, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 7px 0;
 }
 
-.complete-btn{
-    width:100%;
-    padding:15px;
-    border-radius:12px;
-    border:2px solid #4466aa;
-    background:#192850;
-    color:#d8e6ff;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.2s;
-    font-family:inherit;
-}
-
-.complete-btn:hover{
-    background:#22386e;
-}
-
-.complete-btn.done{
-    background:#0e4f35;
-    border-color:#34d399;
-    color:#65f5b5;
+.pbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #00f5d4);
+  border-radius: 10px;
+  transition: width 0.4s ease;
 }
 
-.notes-area{
-    margin-top:16px;
+.sidebar-search {
+  padding: 0 14px 10px;
 }
 
-.notes-header{
-    display:flex;
-    justify-content:space-between;
-    font-size:14px;
-    color:#9ab0d8;
-    margin-bottom:8px;
+.sidebar-search input {
+  width: 100%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
 }
 
-.save-status{
-    color:#34d399;
-    font-size:12px;
+.sidebar-search input:focus {
+  outline: none;
+  border-color: var(--accent-2);
 }
 
-.notes-input{
-    width:100%;
-    min-height:90px;
-    background:#090d20;
-    border:1px solid #2c3e6e;
-    border-radius:10px;
-    padding:12px;
-    color:#e2e2f0;
-    font-family:inherit;
-    font-size:14px;
-    resize:vertical;
-}
-
-.notes-input:focus{
-    outline:none;
-    border-color:#00f5d4;
-}
-
-.nav-btns{
-    display:flex;
-    gap:12px;
-    margin-top:24px;
-}
+.track-header {
+  padding: 12px 16px 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
 
-.nav-btns button{
-    flex:1;
-    padding:15px;
-    border:2px solid #4444aa;
-    background:#1a1a4a;
-    color:white;
-    border-radius:12px;
-    cursor:pointer;
-    font-size:16px;
-    font-weight:bold;
-    transition:.2s;
-    font-family:inherit;
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-right: 3px solid transparent;
+  transition: 0.18s;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
-.nav-btns button:hover{
-    background:#4444bb;
-    transform:translateY(-2px);
+.lesson-row:hover {
+  background: var(--bg-elev);
+  color: var(--text-main);
 }
 
-.progress-bar{
-    background:#222255;
-    height:9px;
-    border-radius:10px;
-    margin:8px 0;
-    overflow:hidden;
+.lesson-row.active {
+  background: rgba(157, 108, 255, 0.14);
+  color: var(--text-main);
+  border-right-color: var(--accent);
+  font-weight: 700;
 }
 
-.progress-fill{
-    background:linear-gradient(90deg,#7544ed,#00f5d4);
-    height:100%;
-    border-radius:10px;
-    transition:.4s;
+.l-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-.quiz-option{
-    background:#1a1a4a;
-    border:2px solid #333388;
-    color:white;
-    padding:14px 18px;
-    border-radius:12px;
-    cursor:pointer;
-    margin:8px 0;
-    transition:.2s;
-    font-size:16px;
-    display:block;
-    width:100%;
-    text-align:right;
-    font-family:inherit;
+.lesson-row.done .l-badge {
+  background: rgba(46, 229, 157, 0.18);
+  border-color: var(--success);
+  color: var(--success);
 }
 
-.quiz-option:hover{
-    border-color:#b794ff;
-    background:#22226a;
+.lesson-row .ch-star {
+  margin-right: auto;
+  font-size: 13px;
 }
 
-.quiz-option.correct{
-    background:#0d4a2e;
-    border-color:#34d399;
-    color:#34d399;
+/* منطقة العرض الرئيسية */
+.main-stage {
+  flex: 1;
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.quiz-option.wrong{
-    background:#4a1d2e;
-    border-color:#fb7185;
-    color:#fb7185;
+.view-section {
+  display: none;
+  animation: fadeIn 0.25s ease;
 }
 
-.quiz-feedback{
-    padding:14px;
-    margin-top:12px;
-    border-radius:10px;
-    font-size:16px;
-    display:none;
+.view-section.active {
+  display: block;
 }
 
-.menu-toggle{
-    display:none;
-    background:none;
-    border:none;
-    color:white;
-    font-size:26px;
-    cursor:pointer;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-body.light{
-    background:#f0f0f8;
-    color:#222244;
+/* البطاقات */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
 }
 
-body.light header{
-    background:linear-gradient(135deg,#e8e8ff,#ddd0ff);
-    border-bottom-color:#c0c0e0;
+.lesson-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-body.light .menu-toggle{
-    color:#333366;
+.track-pill {
+  background: rgba(157, 108, 255, 0.18);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-body.light .logo{
-    color:#5533bb;
+.xp-pill {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
 }
 
-body.light .logo span{
-    color:#00886a;
+.card h2 {
+  font-size: 25px;
+  color: var(--accent);
+  margin-bottom: 12px;
 }
 
-body.light .progress-pill{
-    background:#e0f7f2;
-    color:#00775c;
-    border-color:#00a88466;
+.card h3 {
+  font-size: 18px;
+  color: var(--accent-2);
+  margin: 18px 0 8px;
 }
 
-body.light .sidebar{
-    background:#e8e8f8;
-    border-left-color:#c8c8e0;
+.card p {
+  margin-bottom: 12px;
+  font-size: 15.5px;
 }
 
-body.light .progress-box{
-    background:#ffffff;
-    border-color:#c8c8e0;
+.card ul {
+  padding-right: 20px;
+  margin-bottom: 14px;
 }
 
-body.light .progress-box-title{
-    color:#333366;
+.card li {
+  margin-bottom: 6px;
 }
 
-body.light .best-score-badge{
-    color:#9a6b00;
+/* صناديق الأكواد القابلة للتشغيل */
+.code-block {
+  background: var(--bg-code);
+  border: 1px solid #28306d;
+  border-radius: 14px;
+  margin: 14px 0;
+  overflow: hidden;
 }
 
-body.light .lesson-item{
-    color:#444466;
+.code-head {
+  background: #101432;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #232a60;
+  direction: rtl;
 }
 
-body.light .lesson-item:hover{
-    background:#ddd0f8;
-    color:#222244;
+.code-title {
+  color: #9ba5d9;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-body.light .lesson-item.active{
-    background:#d0d0f8;
-    color:#5533bb;
+.code-actions {
+  display: flex;
+  gap: 6px;
 }
 
-body.light .card{
-    background:white;
-    border-color:#c8c8e0;
+.mini-btn {
+  background: #232b63;
+  color: #fff;
+  border: 1px solid #3c4899;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.15s;
 }
 
-body.light .card h2{
-    color:#5533bb;
+.mini-btn.run {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  border: none;
+  font-weight: 700;
 }
 
-body.light .card h3{
-    color:#00886a;
+.mini-btn:hover {
+  filter: brightness(1.12);
 }
 
-body.light .card p,
-body.light .card li{
-    color:#333355;
-}
+.code-block pre {
+  padding: 16px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 14.5px;
+  color: #65f5b5;
+  line-height: 1.75;
+}
+
+.tip-box {
+  background: rgba(255, 207, 75, 0.1);
+  border-right: 4px solid var(--gold);
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin: 14px 0;
+  font-size: 14.5px;
+}
 
-body.light pre{
-    background:#1a1a2e;
-    border-color:#333366;
+/* المختبر والمحرر الاحترافي */
+.ide-wrapper {
+  background: var(--bg-code);
+  border: 1px solid #2f3880;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
-body.light th{
-    background:#d0d0f0;
-    color:#333388;
+.ide-toolbar {
+  background: #101432;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #252c66;
+}
+
+.engine-status {
+  font-size: 12px;
+  color: #65f5b5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.symbol-bar {
+  background: #0c0f26;
+  padding: 6px 10px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  border-bottom: 1px solid #1e2454;
+  direction: ltr;
 }
 
-body.light td{
-    color:#333355;
-    border-color:#c0c0e0;
+.sym-key {
+  background: #1c2250;
+  color: #e2e6ff;
+  border: 1px solid #323c85;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
 }
+
+.sym-key:active {
+  background: var(--accent);
+}
+
+.editor-area {
+  display: flex;
+  direction: ltr;
+  position: relative;
+  min-height: 220px;
+}
 
-body.light .tip{
-    background:#fff8e0;
-    color:#8a6a00;
+.line-nums {
+  background: #090b1d;
+  color: #525c91;
+  padding: 14px 10px;
+  text-align: right;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 14.5px;
+  line-height: 1.65;
+  user-select: none;
+  border-right: 1px solid #1a204d;
+  min-width: 42px;
 }
 
-body.light .warning{
-    background:#ffe8e8;
-    color:#aa3333;
+.code-textarea {
+  flex: 1;
+  background: transparent;
+  color: #f8f8f2;
+  border: none;
+  padding: 14px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 14.5px;
+  line-height: 1.65;
+  resize: vertical;
+  min-height: 220px;
+  outline: none;
+  tab-size: 4;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
 }
 
-body.light .exercise{
-    background:#e8e0ff;
-    border-color:#8888cc;
+.terminal-box {
+  background: #04050e;
+  border-top: 2px solid #222961;
+  padding: 14px;
 }
-
-body.light .exercise h4{
-    color:#5533bb;
+
+.term-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #8892c6;
+  margin-bottom: 8px;
 }
 
-body.light .tracker-box{
-    background:#eef2ff;
-    border-color:#b8c4e8;
-}
+.term-output {
+  direction: ltr;
+  text-align: left;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 14px;
+  color: #65f5b5;
+  min-height: 75px;
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-output.err {
+  color: #ff6b88;
+}
 
-body.light .notes-header{
-    color:#334477;
+.term-input-row {
+  display: none;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #2a3370;
+  direction: rtl;
 }
 
-body.light .notes-input{
-    background:#ffffff;
-    color:#222244;
-    border-color:#b0bce0;
+.term-input-row.show {
+  display: flex;
 }
 
-body.light .nav-btns button{
-    background:#ddd0f8;
-    color:#333366;
-    border-color:#aaa0d0;
+.term-input-row input {
+  flex: 1;
+  background: #121738;
+  border: 1px solid var(--accent-2);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: inherit;
 }
-
-@media(max-width:850px){
-    .sidebar{
-        position:fixed;
-        right:-310px;
-        top:60px;
-        height:calc(100vh - 60px);
-        z-index:90;
-        transition:.3s;
-        box-shadow:-8px 0 25px #0008;
-    }
-
-    .sidebar.open{
-        right:0;
-    }
-
-    .menu-toggle{
-        display:block;
-    }
-
-    .content{
-        padding:16px;
-        width:100%;
-    }
-
-    .card{
-        padding:18px;
-    }
-
-    pre{
-        padding:14px;
-        font-size:13px;
-    }
-
-    .header-btns button{
-        padding:7px 10px;
-        font-size:12px;
-    }
-
-    .logo{
-        font-size:20px;
-    }
+
+/* التحدي التفاعلي داخل الدرس */
+.challenge-card {
+  background: linear-gradient(155deg, rgba(28, 22, 68, 0.95), rgba(14, 25, 52, 0.95));
+  border: 2px solid #5946d6;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 20px 0;
+  color: #eef0ff;
+}
+
+.challenge-card h3 {
+  color: #ffcf4b;
+  margin-top: 0;
+}
+
+.challenge-card p {
+  color: #dce0ff;
+}
+
+.grade-banner {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-weight: 700;
+  display: none;
+}
+
+.grade-banner.pass {
+  display: block;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid #34d399;
+  color: #6ee7b7;
+}
+
+.grade-banner.fail {
+  display: block;
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid #fb7185;
+  color: #fda4af;
+}
+
+/* الأزرار العامة */
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.btn-sec {
+  background: var(--bg-elev);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-sec:hover {
+  border-color: var(--accent);
+}
+
+.complete-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.complete-toggle {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.complete-toggle.done {
+  background: rgba(46, 229, 157, 0.16);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.notes-box {
+  width: 100%;
+  min-height: 85px;
+  background: var(--bg-elev);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-top: 8px;
+  resize: vertical;
+}
+
+/* الشبكات (المرجع والأوسمة) */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.ref-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.ref-card code {
+  display: block;
+  direction: ltr;
+  text-align: left;
+  background: var(--bg-code);
+  color: #65f5b5;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin: 8px 0;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+.badge-item {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  opacity: 0.42;
+  filter: grayscale(1);
+  transition: 0.3s;
+}
+
+.badge-item.unlocked {
+  opacity: 1;
+  filter: none;
+  border-color: var(--gold);
+  background: linear-gradient(145deg, var(--bg-card), rgba(255, 207, 75, 0.1));
+}
+
+.badge-icon {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+/* الشهادة */
+.cert-wrap {
+  text-align: center;
+}
+
+#certCanvas {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  box-shadow: var(--shadow);
+  margin: 14px auto;
+  display: block;
+}
+
+/* الاختبار */
+.q-opt {
+  width: 100%;
+  text-align: right;
+  padding: 13px 16px;
+  margin: 7px 0;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.q-opt:hover:not(:disabled) { border-color: var(--accent); }
+.q-opt.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--success); color: var(--success); font-weight: 700; }
+.q-opt.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--danger); color: var(--danger); }
+
+/* إشعار علوي أنيق Toast */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(25px);
+  background: #19204d;
+  color: #fff;
+  border: 1px solid var(--accent-2);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 300;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* شريط تنقل سفلي للموبايل */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  background: var(--bg-sec);
+  border-top: 1px solid var(--border);
+  z-index: 130;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.b-nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.b-nav-btn span.ic { font-size: 19px; }
+.b-nav-btn.active { color: var(--accent-2); font-weight: 800; }
+
+@media (max-width: 900px) {
+  .nav-tabs { display: none; }
+  .bottom-nav { display: flex; }
+  .drawer-btn { display: flex; align-items: center; justify-content: center; }
+  .sidebar {
+    position: fixed;
+    right: -320px;
+    top: 64px;
+    height: calc(100vh - 126px);
+    z-index: 150;
+    transition: right 0.28s ease;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.6);
+  }
+  .sidebar.open { right: 0; }
+  .main-stage { padding: 15px 14px 82px; }
+  .stat-chip.streak { display: none; }
 }
 </style>
 </head>
-
 <body>
 
-<header>
-    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-    <div class="logo" onclick="showLesson(0)">🐍 Py<span>Master</span></div>
-    <div class="header-btns">
-        <div class="progress-pill" id="headerProgress">📊 0%</div>
-        <button onclick="toggleTheme()" id="themeBtn">🌙</button>
-        <button onclick="showQuiz()">📝 اختبار</button>
+<!-- الشريط العلوي -->
+<header class="topbar">
+  <div class="brand-wrap">
+    <button class="drawer-btn" onclick="toggleDrawer()" title="قائمة الدروس">☰</button>
+    <div class="brand" onclick="switchView('academy')">
+      🐍 Py<span>Master</span> <small class="pro-badge">STUDIO PRO</small>
     </div>
+  </div>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-view="academy" onclick="switchView('academy')">📚 الأكاديمية</button>
+    <button class="nav-tab" data-view="ide" onclick="switchView('ide')">💻 مختبر الكود</button>
+    <button class="nav-tab" data-view="cheatsheet" onclick="switchView('cheatsheet')">⚡ المرجع السريع</button>
+    <button class="nav-tab" data-view="exam" onclick="switchView('exam')">📝 الاختبار الشامل</button>
+    <button class="nav-tab" data-view="profile" onclick="switchView('profile')">🎓 الشهادة وإنجازاتي</button>
+  </nav>
+
+  <div class="top-stats">
+    <div class="stat-chip streak" id="streakChip" title="أيام الحماس المتتالية">🔥 1 يوم</div>
+    <div class="stat-chip xp" id="xpChip" title="نقاط الخبرة">⚡ 0 XP</div>
+    <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="الصوت">🔊</button>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌙</button>
+  </div>
 </header>
 
-<div class="layout">
-
-    <div class="sidebar" id="sidebar">
-
-        <div class="progress-box">
-            <div class="progress-box-title">
-                <span>📈 تقدمك في الكورس</span>
-                <span id="sidebarProgressText">0 / 17</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="sidebarProgressBar" style="width:0%"></div>
-            </div>
-            <div class="best-score-badge" id="bestQuizBadge">🏆 الاختبار النهائي: لم يُجتز بعد</div>
-        </div>
-
-        <h3>📚 الدروس</h3>
-
-        <div class="lesson-item active" onclick="showLesson(0)">
-            <div class="num" data-num="1">1</div>
-            <div>مقدمة عن بايثون</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(1)">
-            <div class="num" data-num="2">2</div>
-            <div>الطباعة print</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(2)">
-            <div class="num" data-num="3">3</div>
-            <div>المتغيرات</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(3)">
-            <div class="num" data-num="4">4</div>
-            <div>أنواع البيانات</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(4)">
-            <div class="num" data-num="5">5</div>
-            <div>العمليات الحسابية</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(5)">
-            <div class="num" data-num="6">6</div>
-            <div>إدخال البيانات</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(6)">
-            <div class="num" data-num="7">7</div>
-            <div>النصوص Strings</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(7)">
-            <div class="num" data-num="8">8</div>
-            <div>الشروط</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(8)">
-            <div class="num" data-num="9">9</div>
-            <div>الحلقات التكرارية</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(9)">
-            <div class="num" data-num="10">10</div>
-            <div>القوائم Lists</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(10)">
-            <div class="num" data-num="11">11</div>
-            <div>القواميس Dictionaries</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(11)">
-            <div class="num" data-num="12">12</div>
-            <div>الدوال Functions</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(12)">
-            <div class="num" data-num="13">13</div>
-            <div>الملفات</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(13)">
-            <div class="num" data-num="14">14</div>
-            <div>معالجة الأخطاء</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(14)">
-            <div class="num" data-num="15">15</div>
-            <div>OOP البرمجة الكائنية</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(15)">
-            <div class="num" data-num="16">16</div>
-            <div>المكتبات</div>
-        </div>
-
-        <div class="lesson-item" onclick="showLesson(16)">
-            <div class="num" data-num="17">17</div>
-            <div>مشاريع عملية</div>
-        </div>
-
-        <div class="lesson-item" onclick="showQuiz()">
-            <div class="num" data-num="📝">📝</div>
-            <div>الاختبار النهائي</div>
-        </div>
-
-        <button class="reset-btn" id="resetBtn" onclick="handleResetProgress()">
-            🗑️ تصفير التقدم المحفوظ
-        </button>
-
+<div class="app-shell">
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar" id="sidebar">
+    <div class="user-mini-card">
+      <div class="user-mini-top">
+        <strong id="sideStudentName">يا بطل البرمجة 👋</strong>
+        <span class="user-rank" id="sideRank">مبتدئ 🌱</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">
+        <span>إنجاز الكورس</span>
+        <span id="sidePctText">0 / 17 (0%)</span>
+      </div>
+      <div class="pbar"><div class="pbar-fill" id="sidePctBar" style="width:0%"></div></div>
+      <div style="font-size:12px;color:var(--gold);margin-top:4px;" id="sideChallengeText">⭐ التحديات المحلولة: 0 / 17</div>
     </div>
 
-    <div class="content" id="content"></div>
+    <div class="sidebar-search">
+      <input type="text" id="lessonSearch" placeholder="🔍 ابحث عن درس (مثل: الدوال، القوائم)..." oninput="renderSidebar(this.value)">
+    </div>
 
+    <div id="lessonListContainer"></div>
+  </aside>
+
+  <!-- المسرح الرئيسي -->
+  <main class="main-stage">
+
+    <!-- 1. قسم الأكاديمية -->
+    <section class="view-section active" id="view-academy">
+      <div id="lessonContentArea"></div>
+    </section>
+
+    <!-- 2. قسم مختبر الكود المستقل (Python IDE) -->
+    <section class="view-section" id="view-ide">
+      <div class="card" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:21px;">💻 مختبر بايثون التفاعلي (Python Studio)</h2>
+            <p style="margin:2px 0 0;font-size:13.5px;color:var(--text-muted);">اكتب وشغّل كود بايثون حقيقي مباشرة وجرّب أفكارك ومشاريعك!</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="ideTemplateSelect" class="btn-sec" onchange="loadIdeTemplate(this.value)" style="padding:8px 10px;">
+              <option value="">📂 أمثلة جاهزة للتجربة...</option>
+              <option value="hello">👋 ترحيب وحساب العمر</option>
+              <option value="calc">🧮 آلة حاسبة تفاعلية</option>
+              <option value="table">🔢 جدول الضرب الذكي</option>
+              <option value="oop">🏗️ مثال البرمجة الكائنية OOP</option>
+            </select>
+            <button class="btn-sec" onclick="saveCurrentSnippet()">💾 حفظ الكود</button>
+          </div>
+        </div>
+
+        <div class="ide-wrapper">
+          <div class="ide-toolbar">
+            <div class="engine-status" id="engineStatusLabel">⚡ محرك بايثون جاهز للعمل</div>
+            <div style="display:flex;gap:8px;">
+              <button class="mini-btn" onclick="clearIde()">🗑️ مسح</button>
+              <button class="mini-btn" onclick="copyText($('ideCode').value)">📋 نسخ</button>
+              <button class="btn-primary" style="padding:7px 18px;" onclick="executeStudioCode()">▶ تشغيل الكود</button>
+            </div>
+          </div>
+
+          <div class="symbol-bar">
+            <button class="sym-key" onclick="insertAtCursor('ideCode','    ')">Tab ⇥</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','print()')">print()</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','(')">(</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode',')')">)</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','&quot;')">&quot;</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode',':')">:</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','=')">=</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','[')">[</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode',']')">]</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','{')">{</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','}')">}</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','+')">+</button>
+            <button class="sym-key" onclick="insertAtCursor('ideCode','# ')">#</button>
+          </div>
+
+          <div class="editor-area">
+            <div class="line-nums" id="ideLineNums">1</div>
+            <textarea id="ideCode" class="code-textarea" spellcheck="false" oninput="updateLineNums('ideCode','ideLineNums')" onkeydown="handleTabKey(event)"># مرحبًا بك في مختبر PyMaster الاحترافي!
+name = "بطل بايثون"
+print("أهلًا يا", name)
+
+numbers = [10, 20, 30, 40]
+print("مجموع القائمة =", sum(numbers))
+
+for i in range(1, 4):
+    print(f"الخطوة رقم {i} تمت بنجاح 🚀")</textarea>
+          </div>
+
+          <div class="terminal-box">
+            <div class="term-header">
+              <span>🖥️ شاشة المخرجات (Terminal Output)</span>
+              <span id="execTimeLabel"></span>
+            </div>
+            <div class="term-output" id="ideOutput">اضغط على "▶ تشغيل الكود" لعرض النتيجة هنا...</div>
+            <div class="term-input-row" id="ideInputRow">
+              <input type="text" id="ideInputField" placeholder="اكتب الإدخال المطلوب ثم اضغط إرسال...">
+              <button class="btn-primary" id="ideInputSubmit">إرسال ↵</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;" id="savedSnippetsArea"></div>
+      </div>
+    </section>
+
+    <!-- 3. قسم المرجع السريع (Cheat Sheet) -->
+    <section class="view-section" id="view-cheatsheet">
+      <div class="card">
+        <h2>⚡ مرجع بايثون السريع (Cheat Sheet)</h2>
+        <p style="color:var(--text-muted);">دليلك السريع لأهم الدوال والأوامر في بايثون مع إمكانية تجربتها بضغطة زر.</p>
+        <input type="text" id="refSearch" class="notes-box" style="min-height:44px;margin-bottom:16px;" placeholder="🔍 ابحث عن دالة أو أمر (مثل: append, len, range, split)..." oninput="renderCheatSheet(this.value)">
+        <div class="grid-cards" id="cheatSheetGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. قسم الاختبار الشامل -->
+    <section class="view-section" id="view-exam">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2>📝 الاختبار التقييمي الشامل (15 سؤالًا)</h2>
+          <span class="xp-pill" id="examBestLabel">🏆 أعلى درجة: لم يُختبر بعد</span>
+        </div>
+        <div class="pbar" style="margin:12px 0;"><div class="pbar-fill" id="examBar" style="width:0%"></div></div>
+        <div id="examContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. قسم الشهادة والملف الشخصي -->
+    <section class="view-section" id="view-profile">
+      <div class="card">
+        <h2>👤 ملف المتدرب ولوحة الإنجازات</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0;">
+          <input type="text" id="studentNameInput" class="notes-box" style="min-height:44px;margin:0;flex:1;min-width:220px;" placeholder="اكتب اسمك الثلاثي ليظهر على الشهادة...">
+          <button class="btn-primary" onclick="saveStudentName()">💾 حفظ الاسم وتحديث الشهادة</button>
+        </div>
+
+        <div class="grid-cards" style="margin:18px 0;" id="profileStatsGrid"></div>
+
+        <h3>🏅 الأوسمة والإنجازات</h3>
+        <div class="grid-cards" id="badgesGrid" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card cert-wrap">
+        <h2>🎓 شهادة الإنجاز المعتمدة من PyMaster</h2>
+        <p style="color:var(--text-muted);font-size:14px;">تتحدث الشهادة تلقائيًا باسمك ومستواك ونسبة إتمامك للدروس والتحديات.</p>
+        <canvas id="certCanvas" width="1100" height="760"></canvas>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn-primary" onclick="downloadCertificate()">📥 تحميل الشهادة كصورة (PNG)</button>
+          <button class="btn-sec" onclick="drawCertificate()">🔄 تحديث تصميم الشهادة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔄 نقل التقدم بين الكمبيوتر والموبايل (بدون إنترنت)</h3>
+        <p style="font-size:14px;color:var(--text-muted);">انسخ كود الحفظ من اللابتوب والصقه في تطبيق الموبايل (أو العكس) لنقل كل درجاتك وملاحظاتك فورًا!</p>
+        <textarea id="syncCodeBox" class="notes-box" style="direction:ltr;text-align:left;font-family:monospace;font-size:12px;" placeholder="سيظهر كود المزامنة هنا، أو الصق كود جهازك الآخر هنا..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn-sec" onclick="exportSyncCode()">📤 استخراج ونسخ كود تقدمي</button>
+          <button class="btn-primary" onclick="importSyncCode()">📥 استيراد التقدم من الكود</button>
+          <button class="btn-sec" style="margin-right:auto;color:var(--danger);border-color:var(--danger);" id="resetAllBtn" onclick="resetAllProgress()">🗑️ تصفير الحساب</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
 </div>
+
+<!-- شريط تنقل سفلي للموبايل -->
+<nav class="bottom-nav">
+  <button class="b-nav-btn active" data-view="academy" onclick="switchView('academy')"><span class="ic">📚</span><span>الدروس</span></button>
+  <button class="b-nav-btn" data-view="ide" onclick="switchView('ide')"><span class="ic">💻</span><span>المختبر</span></button>
+  <button class="b-nav-btn" data-view="cheatsheet" onclick="switchView('cheatsheet')"><span class="ic">⚡</span><span>المرجع</span></button>
+  <button class="b-nav-btn" data-view="exam" onclick="switchView('exam')"><span class="ic">📝</span><span>الاختبار</span></button>
+  <button class="b-nav-btn" data-view="profile" onclick="switchView('profile')"><span class="ic">🎓</span><span>الشهادة</span></button>
+</nav>
+
+<div class="toast" id="toastMsg"></div>
+
+<!-- محرك بايثون الكامل (Skulpt CDN) مع بديل مدمج يعمل بدون إنترنت -->
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js" async onload="updateEngineBadge()"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js" async onload="updateEngineBadge()"></script>
 
 <script>
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = "pymaster_progress_v1";
-const TOTAL_LESSONS = 17;
+const STORAGE_V3 = "pymaster_studio_pro_v3";
+const OLD_STORAGE_V1 = "pymaster_progress_v1";
 
-// ==================== إدارة حفظ التقدم ====================
+// ==================== المؤثرات الصوتية المدمجة (Web Audio) ====================
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === "success") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.38);
+    } else if (type === "click") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    } else if (type === "error") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(200, now);
+      osc.frequency.setValueAtTime(150, now + 0.12);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+  } catch (e) {}
+}
 
-let userProgress = {
-    completed: [],
-    lastLesson: 0,
-    bestQuizScore: null,
-    theme: "dark",
-    notes: {}
+function toast(msg) {
+  const t = $("toastMsg");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+// ==================== بيانات الـ 17 درسًا والتحديات التفاعلية ====================
+const LESSONS = [
+  {
+    track: "المسار 1: أساسيات الانطلاق",
+    title: "مقدمة عن لغة بايثون",
+    body: `<p>لغة <strong>Python</strong> هي اللغة رقم 1 عالميًا لتعلم البرمجة والذكاء الاصطناعي وتحليل البيانات وتطوير المواقع والأتمتة، ابتكرها <em>Guido van Rossum</em> عام 1991 لتكون سهلة القراءة وقوية الأداء.</p>
+    <ul>
+      <li><strong>سهلة وواضحة:</strong> أوامرها تشبه اللغة الإنجليزية البسيطة بدون تعقيد.</li>
+      <li><strong>متعددة المجالات:</strong> تعمل في الذكاء الاصطناعي، الويب (Django/Flask)، الأمن السيبراني، والألعاب.</li>
+      <li><strong>مجتمع ضخم:</strong> مئات الآلاف من المكتبات الجاهزة توفر عليك شهورًا من العمل.</li>
+    </ul>`,
+    tip: "في هذا الإصدار الاحترافي يمكنك تشغيل أي مثال برمجي مباشرة بالضغط على زر (▶ جرب في المختبر) وحل التحدي التفاعلي أسفل كل درس!",
+    examples: [
+      { title: "أول سطر برمجي في بايثون", code: `print("Hello, PyMaster Pro!")\nprint(2026)` }
+    ],
+    challenge: {
+      prompt: "اكتب أمر طباعة يطبع الجملة التالية بالضبط: Python is awesome",
+      starter: `# اكتب الكود هنا\nprint("Python is awesome")`,
+      hint: `استخدم print("Python is awesome")`,
+      check: (out) => out.trim() === "Python is awesome"
+    }
+  },
+  {
+    track: "المسار 1: أساسيات الانطلاق",
+    title: "أمر الطباعة print",
+    body: `<p>الدالة <code>print()</code> هي وسيلتك لعرض النصوص والأرقام ونتائج العمليات على الشاشة.</p>
+    <ul>
+      <li>لطباعة نص نضعه بين علامتي تنصيص <code>" "</code> أو <code>' '</code>.</li>
+      <li>لطباعة الأرقام والعمليات الحسابية نكتبها مباشرة بدون علامات تنصيص.</li>
+      <li>يمكن طباعة عدة قيم في سطر واحد بالفصل بينها بفاصلة <code>,</code>، واستخدام <code>\\n</code> للنزول لسطر جديد.</li>
+    </ul>`,
+    tip: "انتبه لحالة الأحرف: في بايثون نكتب print بحروف صغيرة كلها وليس Print.",
+    examples: [
+      { title: "طباعة نصوص وأرقام معًا", code: `print("مرحبًا بك في بايثون")\nprint("مجموع 10 + 5 هو:", 10 + 5)` },
+      { title: "طباعة عدة أسطر", code: `print("السطر الأول\\nالسطر الثاني")` }
+    ],
+    challenge: {
+      prompt: "اطبع الرقم 100 في السطر الأول، والرقم 200 في السطر الثاني.",
+      starter: `# اطبع 100 ثم 200 في سطرين منفصلين\n`,
+      hint: `اكتب print(100) وفي السطر التالي print(200)`,
+      check: (out) => out.trim().split(/\r?\n/).map(s=>s.trim()).join("|") === "100|200"
+    }
+  },
+  {
+    track: "المسار 1: أساسيات الانطلاق",
+    title: "المتغيرات Variables",
+    body: `<p>المتغير هو صندوق في ذاكرة الجهاز نسميه باسم واضح لنحفظ بداخله بيانات (نص، رقم، حالة منطقية) ونعيد استخدامها.</p>
+    <ul>
+      <li>يبدأ اسم المتغير بحرف أو شرطة سفلية <code>_</code> ولا يبدأ برقم أبدًا.</li>
+      <li>لا يحتوي على مسافات (نستخدم <code>user_name</code> بدلًا من المسافة).</li>
+      <li>بايثون حساسة لحالة الأحرف، فالمتغير <code>score</code> مختلف عن <code>Score</code>.</li>
+    </ul>`,
+    tip: "يمكنك إسناد قيم لعدة متغيرات في سطر واحد مثل: x, y = 10, 20",
+    examples: [
+      { title: "تعريف المتغيرات وتحديثها", code: `player = "أحمد"\nscore = 50\nscore = score + 25\nprint(player, "رصيده:", score)` }
+    ],
+    challenge: {
+      prompt: "أنشئ متغيرًا باسم x قيمته 15 ومتغيرًا باسم y قيمته 25 ثم اطبع مجموعهما.",
+      starter: `x = 15\n# أكمل تعريف y واطبع المجموع\n`,
+      hint: `y = 25 ثم print(x + y)`,
+      check: (out) => out.trim() === "40"
+    }
+  },
+  {
+    track: "المسار 1: أساسيات الانطلاق",
+    title: "أنواع البيانات Data Types",
+    body: `<p>تتعامل بايثون تلقائيًا مع أنواع البيانات المختلفة، وأهمها:</p>
+    <ul>
+      <li><code>int</code> : الأعداد الصحيحة مثل <code>25</code> و <code>-7</code>.</li>
+      <li><code>float</code> : الأعداد العشرية مثل <code>3.14</code> و <code>99.5</code>.</li>
+      <li><code>str</code> : النصوص مثل <code>"القاهرة"</code>.</li>
+      <li><code>bool</code> : القيم المنطقية <code>True</code> أو <code>False</code>.</li>
+    </ul>`,
+    tip: "استخدم دالة type(x) لمعرفة نوع أي متغير، واستخدم int() و str() للتحويل بين الأنواع.",
+    examples: [
+      { title: "فحص الأنواع والتحويل بينها", code: `price = "150"\ntotal = int(price) + 50\nprint("الإجمالي:", total)\nprint(type(total))` }
+    ],
+    challenge: {
+      prompt: "لديك النص num = '80'، حوّله لعدد صحيح واجمع عليه 20 ثم اطبع الناتج النهائي.",
+      starter: `num = "80"\n# حوّل num لرقم صحيح واجمع عليه 20 ثم اطبع النتيجة\n`,
+      hint: `print(int(num) + 20)`,
+      check: (out) => out.trim() === "100"
+    }
+  },
+  {
+    track: "المسار 1: أساسيات الانطلاق",
+    title: "العمليات الحسابية Arithmetic",
+    body: `<p>توفر بايثون كل المعاملات الرياضية بقوة وسهولة:</p>
+    <ul>
+      <li>الجمع <code>+</code>، الطرح <code>-</code>، الضرب <code>*</code>، والقسمة العشرية <code>/</code>.</li>
+      <li>القسمة الصحيحة بدون كسور <code>//</code> (مثلًا <code>17 // 5</code> تعطي <code>3</code>).</li>
+      <li>باقي القسمة <code>%</code> (مثلًا <code>17 % 5</code> تعطي <code>2</code>) والأسس <code>**</code> (مثلًا <code>2 ** 3</code> تعطي <code>8</code>).</li>
+    </ul>`,
+    tip: "استخدم الأقواس () دائمًا لتحديد أولوية الحساب بدقة.",
+    examples: [
+      { title: "جميع العمليات الحسابية", code: `print("2 أس 5 =", 2 ** 5)\nprint("قسمة صحيحة:", 19 // 4)\nprint("باقي القسمة:", 19 % 4)` }
+    ],
+    challenge: {
+      prompt: "احسب مساحة مستطيل طوله 12 وعرضه 8 واطبع الرقم الناتج فقط.",
+      starter: `length = 12\nwidth = 8\n# اطبع المساحة\n`,
+      hint: `print(length * width)`,
+      check: (out) => out.trim() === "96"
+    }
+  },
+  {
+    track: "المسار 1: أساسيات الانطلاق",
+    title: "إدخال البيانات input",
+    body: `<p>تجعل الدالة <code>input()</code> برنامجك تفاعليًا؛ حيث ينتظر المستخدم ليكتب قيمة ثم يحفظها في متغير.</p>
+    <ul>
+      <li>ما يرجع من <code>input()</code> يكون دائمًا نصًا <code>str</code>.</li>
+      <li>إذا أردت إجراء حسابات على الرقم المُدخل، لفّه داخل <code>int(input(...))</code> أو <code>float(input(...))</code>.</li>
+    </ul>`,
+    tip: "جرب تشغيل المثال القادم في المختبر؛ ستظهر لك خانة إدخال تفاعلية أسفل الشاشة!",
+    examples: [
+      { title: "برنامج ترحيب تفاعلي", code: `user = input("اكتب اسمك: ")\nprint("تشرفنا يا", user)` }
+    ],
+    challenge: {
+      prompt: "أنشئ متغيرًا name قيمته 'كريم' واطبع الجملة: مرحبًا كريم",
+      starter: `name = "كريم"\n# اطبع مرحبًا كريم\n`,
+      hint: `print("مرحبًا", name)`,
+      check: (out) => out.trim() === "مرحبًا كريم"
+    }
+  },
+  {
+    track: "المسار 2: النصوص والتحكم المنطقي",
+    title: "النصوص المتقدمة Strings",
+    body: `<p>النصوص في بايثون مزودة بدوال جاهزة قوية جدًا، بالإضافة لتنسيق <code>f-strings</code> الحديث:</p>
+    <ul>
+      <li><code>len(text)</code> لمعرفة عدد الحروف، و<code>text[0]</code> للحرف الأول.</li>
+      <li><code>.upper()</code> لتكبير الحروف، <code>.lower()</code> لتصغيرها، و<code>.replace(a, b)</code> للاستبدال.</li>
+      <li>صيغة <code>f"اسمي {name}"</code> تدمج المتغيرات داخل النص بأناقة.</li>
+    </ul>`,
+    tip: "الفهرس السالب text[-1] يجلب لك آخر حرف في النص مباشرة!",
+    examples: [
+      { title: "قوة دوال النصوص و f-strings", code: `lang = "python"\nprint(lang.upper())\nprint(f"عدد حروف الكلمة هو {len(lang)}")` }
+    ],
+    challenge: {
+      prompt: "لديك النص word = 'pymaster'، اطبعه بحروف كبيرة (Capital) بالكامل.",
+      starter: `word = "pymaster"\n# اطبع الكلمة بحروف كبيرة\n`,
+      hint: `print(word.upper())`,
+      check: (out) => out.trim() === "PYMASTER"
+    }
+  },
+  {
+    track: "المسار 2: النصوص والتحكم المنطقي",
+    title: "الشروط الذكية if / elif / else",
+    body: `<p>تمكّنك الجمل الشرطية من اتخاذ قرارات داخل برنامجك بناءً على القيم:</p>
+    <ul>
+      <li>لا تنسَ النقطتين <code>:</code> في نهاية سطر <code>if</code> والمسافة البادئة (4 مسافات) للأسطر التابعة لها.</li>
+      <li>يمكن دمج الشروط باستخدام <code>and</code> (معًا) و <code>or</code> (أحدهما) و <code>not</code> (عكس الشرط).</li>
+    </ul>`,
+    tip: "للمقارنة بين قيمتين نستخدم علامتي يساوي ==، أما علامة = الواحدة فهي لتخزين القيمة.",
+    examples: [
+      { title: "نظام تقييم درجات", code: `score = 88\nif score >= 90:\n    print("ممتاز")\nelif score >= 80:\n    print("جيد جدًا")\nelse:\n    print("يحتاج مراجعة")` }
+    ],
+    challenge: {
+      prompt: "لديك المتغير n = 14، اكتب شرطًا يطبع كلمة Even إذا كان زوجيًا و Odd إذا كان فرديًا.",
+      starter: `n = 14\n# افحص باقي قسمة n على 2\n`,
+      hint: `if n % 2 == 0:\n    print("Even")`,
+      check: (out) => out.trim() === "Even"
+    }
+  },
+  {
+    track: "المسار 2: النصوص والتحكم المنطقي",
+    title: "الحلقات التكرارية Loops",
+    body: `<p>بدلًا من تكرار كتابة الكود عشرات المرات، تستخدم الحلقات لتنفيذ المهام المتكررة في أجزاء من الثانية:</p>
+    <ul>
+      <li><code>for i in range(5):</code> تكرر الكود للأرقام من 0 إلى 4.</li>
+      <li><code>while</code> تستمر في التكرار طالما الشرط صحيح.</li>
+      <li><code>break</code> توقف الحلقة فورًا، و<code>continue</code> تتخطى الدورة الحالية فقط.</li>
+    </ul>`,
+    tip: "انتبه في حلقة while أن تحدّث قيمة العداد حتى لا تدخل في حلقة لا نهائية!",
+    examples: [
+      { title: "طباعة الأعداد وحساب مجموعها", code: `total = 0\nfor i in range(1, 6):\n    total += i\nprint("مجموع الأعداد من 1 إلى 5 =", total)` }
+    ],
+    challenge: {
+      prompt: "استخدم حلقة for لطباعة الأرقام 1 ثم 2 ثم 3 (كل رقم في سطر).",
+      starter: `# اطبع 1 و 2 و 3 باستخدام for و range\n`,
+      hint: `for i in range(1, 4):\n    print(i)`,
+      check: (out) => out.trim().split(/\r?\n/).map(s=>s.trim()).join(",") === "1,2,3"
+    }
+  },
+  {
+    track: "المسار 3: هياكل البيانات والدوال",
+    title: "القوائم Lists",
+    body: `<p>القائمة <code>list</code> تحفظ مجموعة مرتبة من العناصر داخل أقواس مربعة <code>[ ]</code> ويمكن تعديلها بالحذف والإضافة:</p>
+    <ul>
+      <li><code>.append(x)</code> تضيف عنصرًا في نهاية القائمة.</li>
+      <li><code>len(items)</code> تعيد عدد العناصر، و<code>sum(nums)</code> تجمع الأرقام.</li>
+      <li>تبدأ فهرسة العناصر من الصفر <code>items[0]</code>.</li>
+    </ul>`,
+    tip: "اختصار List Comprehension مثل [x*2 for x in range(5)] يبني قائمة جديدة في سطر واحد!",
+    examples: [
+      { title: "إدارة قائمة مهام", code: `langs = ["Python", "JS"]\nlangs.append("C++")\nfor item in langs:\n    print("لغة:", item)` }
+    ],
+    challenge: {
+      prompt: "لديك القائمة nums = [10, 20, 30]، أضف إليها الرقم 40 ثم اطبع مجموع عناصر القائمة.",
+      starter: `nums = [10, 20, 30]\n# أضف 40 ثم اطبع sum(nums)\n`,
+      hint: `nums.append(40)\nprint(sum(nums))`,
+      check: (out) => out.trim() === "100"
+    }
+  },
+  {
+    track: "المسار 3: هياكل البيانات والدوال",
+    title: "القواميس Dictionaries",
+    body: `<p>القاموس <code>dict</code> يخزن البيانات على هيئة أزواج <strong>مفتاح : قيمة</strong> داخل أقواس معقوفة <code>{ }</code> للوصول السريع للمعلومات:</p>
+    <ul>
+      <li>نصل للقيمة عبر المفتاح مثل <code>user["name"]</code> أو بأمان عبر <code>user.get("name")</code>.</li>
+      <li><code>.items()</code> تتيح لك المرور على المفاتيح والقيم معًا داخل حلقة <code>for</code>.</li>
+    </ul>`,
+    tip: "القواميس تشبه صيغة JSON المستخدمة في جميع تطبيقات الموبايل والويب الحديثة.",
+    examples: [
+      { title: "بيانات طالب في قاموس", code: `student = {"name": "سارة", "grade": 98}\nstudent["level"] = "Pro"\nprint(student["name"], "درجتها:", student["grade"])` }
+    ],
+    challenge: {
+      prompt: "أنشئ قاموسًا car يحتوي المفتاح 'brand' بقيمة 'Toyota' ثم اطبع قيمة المفتاح 'brand'.",
+      starter: `car = {"brand": "Toyota"}\n# اطبع قيمة brand\n`,
+      hint: `print(car["brand"])`,
+      check: (out) => out.trim() === "Toyota"
+    }
+  },
+  {
+    track: "المسار 3: هياكل البيانات والدوال",
+    title: "الدوال البرمجية Functions",
+    body: `<p>الدالة هي قطعة كود منظمة نعرّفها مرة واحدة بالكلمة المفتاحية <code>def</code> ونستدعيها وقتما نشاء:</p>
+    <ul>
+      <li>تستقبل معاملات (مدخلات) بين الأقواس وتعيد النتيجة عبر <code>return</code>.</li>
+      <li>تجعل مشروعك مقسمًا ونظيفًا وسهل الصيانة والتطوير.</li>
+    </ul>`,
+    tip: "الفرق بين print و return أن return تعيد القيمة لتخزنها في متغير وتكمل الحساب عليها!",
+    examples: [
+      { title: "دالة لحساب مربع العدد", code: `def square(n):\n    return n * n\n\nprint(square(6))\nprint(square(10))` }
+    ],
+    challenge: {
+      prompt: "عرّف دالة اسمها double(x) تعيد ضعف العدد (x * 2)، ثم اطبع ناتج double(9).",
+      starter: `def double(x):\n    return x * 2\n\n# اطبع ناتج double(9)\n`,
+      hint: `print(double(9))`,
+      check: (out) => out.trim() === "18"
+    }
+  },
+  {
+    track: "المسار 4: الاحتراف والمشاريع",
+    title: "التعامل مع الملفات Files",
+    body: `<p>في البرامج الحقيقية على الكمبيوتر نستخدم دالة <code>open()</code> لحفظ البيانات في ملفات نصية أو ملفات <code>JSON</code>:</p>
+    <ul>
+      <li>الوضع <code>"w"</code> للكتابة، <code>"r"</code> للقراءة، و<code>"a"</code> للإضافة في نهاية الملف.</li>
+      <li>استخدام جملة <code>with open(...) as f:</code> يضمن إغلاق الملف تلقائيًا وحمايته من التلف.</li>
+    </ul>`,
+    tip: "عند التعامل مع اللغة العربية على ويندوز مرّر دائمًا encoding='utf-8' داخل دالة open.",
+    examples: [
+      { title: "تمثيل البيانات النصية السطرية", code: `lines = ["أحمد - 95", "مريم - 99"]\ncontent = "\\n".join(lines)\nprint("محتوى الملف:\\n" + content)` }
+    ],
+    challenge: {
+      prompt: "ادمج عناصر القائمة words = ['PyMaster', 'Pro'] بمسافة بينهما واطبع النص الناتج.",
+      starter: `words = ["PyMaster", "Pro"]\nprint(" ".join(words))`,
+      hint: `اضغط تشغيل للتحقق من دمج الكلمات بـ join`,
+      check: (out) => out.trim() === "PyMaster Pro"
+    }
+  },
+  {
+    track: "المسار 4: الاحتراف والمشاريع",
+    title: "معالجة الأخطاء Error Handling",
+    body: `<p>المبرمج المحترف لا يترك برنامجه ينهار إذا أدخل المستخدم نصًا بدلًا من رقم أو قسم على صفر، بل يستخدم <code>try / except</code>:</p>
+    <ul>
+      <li>نضع الكود المحتمل خطؤه داخل كتلة <code>try:</code>.</li>
+      <li>نلتقط الخطأ بلطف داخل <code>except:</code> ونعرض رسالة مفهومة للمستخدم.</li>
+    </ul>`,
+    tip: "حدد نوع الخطأ مثل ValueError أو ZeroDivisionError ليكون كودك احترافيًا ودقيقًا.",
+    examples: [
+      { title: "حماية القسمة من الانهيار", code: `try:\n    res = 10 / 0\nexcept ZeroDivisionError:\n    print("تنبيه: لا يمكن القسمة على صفر!")` }
+    ],
+    challenge: {
+      prompt: "شغّل كتلة try/except التالية بحيث تطبع كلمة Safe عند محاولة القسمة على صفر.",
+      starter: `try:\n    x = 5 / 0\nexcept ZeroDivisionError:\n    print("Safe")`,
+      hint: `اضغط تحقق لتجربة اصطياد الخطأ بنجاح`,
+      check: (out) => out.trim() === "Safe"
+    }
+  },
+  {
+    track: "المسار 4: الاحتراف والمشاريع",
+    title: "البرمجة الكائنية OOP",
+    body: `<p>البرمجة الكائنية <strong>Object-Oriented Programming</strong> هي أساس بناء الألعاب والتطبيقات الضخمة؛ حيث نصمم قالبًا <code>class</code> وننشئ منه كائنات لها خصائص وأفعال:</p>
+    <ul>
+      <li><code>__init__</code> هي دالة البناء التي تهيئ خصائص الكائن فور إنشائه.</li>
+      <li><code>self</code> تشير للكائن نفسه للوصول لمتغيراته ودواله.</li>
+    </ul>`,
+    tip: "تخيل الكلاس Class كمخطط هندسي لسيارة، والكائنات Objects هي السيارات الحقيقية المصنوعة منه!",
+    examples: [
+      { title: "تصميم فئة بطل في لعبة", code: `class Hero:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n    def info(self):\n        print(f"البطل {self.name} طاقته {self.hp}")\n\nh = Hero("فارس", 100)\nh.info()` }
+    ],
+    challenge: {
+      prompt: "أنشئ كائنًا من الكلاس Box بعرض 5 وطول 6 واطبع ناتج دالة area().",
+      starter: `class Box:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    def area(self):\n        return self.w * self.h\n\nb = Box(5, 6)\nprint(b.area())`,
+      hint: `الكود جاهز لتختبر كيف يعمل الكلاس ودالته، اضغط تحقق!`,
+      check: (out) => out.trim() === "30"
+    }
+  },
+  {
+    track: "المسار 4: الاحتراف والمشاريع",
+    title: "المكتبات القياسية Libraries",
+    body: `<p>تأتي بايثون محمّلة بمكتبات مدمجة جاهزة للاستيراد عبر كلمة <code>import</code>:</p>
+    <ul>
+      <li><code>math</code> للجذور التربيعية <code>sqrt</code> والثوابت الهندسية والدوال المثلثية.</li>
+      <li><code>random</code> لتوليد أرقام عشوائية واختيار عناصر عشوائية للألعاب.</li>
+    </ul>`,
+    tip: "يمكنك استيراد دالة بعينها هكذا: from math import sqrt",
+    examples: [
+      { title: "استخدام مكتبتي math و random", code: `import math\nimport random\n\nprint("جذر 81 =", int(math.sqrt(81)))\nprint("رمية النرد:", random.randint(1, 6))` }
+    ],
+    challenge: {
+      prompt: "استورد مكتبة math واطبع الجذر التربيعي للعدد 64 كعدد صحيح int.",
+      starter: `import math\nprint(int(math.sqrt(64)))`,
+      hint: `int(math.sqrt(64)) تطبع 8`,
+      check: (out) => out.trim() === "8"
+    }
+  },
+  {
+    track: "المسار 4: الاحتراف والمشاريع",
+    title: "مشاريع التخرج المتكاملة",
+    body: `<p>أحسنت وصولك للمرحلة الأخيرة! الآن ندمج المتغيرات، القوائم، القواميس، الحلقات، والدوال في برنامج عملي متكامل لإدارة الفواتير والطلاب.</p>
+    <p>جرّب تشغيل المشروع المتكامل التالي في المختبر وعدّل عليه بأفكارك الخاصة!</p>`,
+    tip: "أفضل طريقة لإتقان البرمجة هي تعديل المشاريع الجاهزة وإضافة ميزات جديدة من تفكيرك.",
+    examples: [
+      { title: "مشروع نظام فاتورة متجر ذكي", code: `cart = [\n    {"item": "ماوس احترافي", "price": 350},\n    {"item": "لوحة مفاتيح", "price": 650}\n]\n\ntotal = sum(p["price"] for p in cart)\nfor p in cart:\n    print(f"- {p['item']}: {p['price']} ج.م")\nprint("الإجمالي النهائي:", total, "ج.م")` }
+    ],
+    challenge: {
+      prompt: "تحدي التخرج: اكتب دالة calc_tax(price) تضيف ضريبة 10% (تعيد price * 1.1) واطبع int(calc_tax(200)).",
+      starter: `def calc_tax(price):\n    return price * 1.1\n\nprint(int(calc_tax(200)))`,
+      hint: `الناتج المتوقع هو 220`,
+      check: (out) => out.trim() === "220"
+    }
+  }
+];
+
+// ==================== المرجع السريع (Cheat Sheet) ====================
+const CHEATSHEET = [
+  { name: "print()", cat: "أساسيات", desc: "طباعة النصوص والمتغيرات على الشاشة", code: `print("أهلًا", 2026)` },
+  { name: "input()", cat: "أساسيات", desc: "استقبال نص من المستخدم", code: `name = input("اسمك: ")\nprint("مرحبًا", name)` },
+  { name: "len()", cat: "عام", desc: "حساب طول النص أو عدد عناصر القائمة", code: `print(len("Python"))\nprint(len([10, 20, 30]))` },
+  { name: "range()", cat: "حلقات", desc: "توليد تسلسل أرقام لحلقات التكرار", code: `for i in range(1, 6, 2):\n    print(i)` },
+  { name: "f-string", cat: "نصوص", desc: "دمج المتغيرات والعمليات داخل النص", code: `x = 7\nprint(f"مربع {x} هو {x*x}")` },
+  { name: ".append()", cat: "قوائم", desc: "إضافة عنصر جديد لنهاية القائمة", code: `a = [1, 2]\na.append(3)\nprint(a)` },
+  { name: ".split() / .join()", cat: "نصوص", desc: "تقسيم النص لقائمة أو دمج قائمة لنص", code: `words = "أنا أحب بايثون".split()\nprint("-".join(words))` },
+  { name: "List Comprehension", cat: "متقدم", desc: "بناء قائمة مختصرة في سطر واحد", code: `evens = [x for x in range(10) if x % 2 == 0]\nprint(evens)` },
+  { name: "dict.get()", cat: "قواميس", desc: "قراءة مفتاح بأمان مع قيمة افتراضية", code: `d = {"lang": "Python"}\nprint(d.get("ver", "3.12"))` },
+  { name: "try / except", cat: "حماية", desc: "منع توقف البرنامج عند حدوث خطأ", code: `try:\n    print(int("abc"))\nexcept ValueError:\n    print("ليس رقمًا!")` }
+];
+
+// ==================== بنك الاختبار الشامل (15 سؤالًا) ====================
+const EXAM_BANK = [
+  { q: "ما ناتج تنفيذ الكود print(3 + 2 * 4)؟", opts: ["20", "11", "14", "24"], c: 1, exp: "الضرب له أولوية قبل الجمع: 2*4=8 ثم 3+8=11." },
+  { q: "ما نوع البيانات الناتج دائمًا من الدالة input()؟", opts: ["int", "float", "str", "bool"], c: 2, exp: "دالة input تعيد نصًا str دائمًا حتى لو كتب المستخدم أرقامًا." },
+  { q: "ما ناتج print(2 ** 4)؟", opts: ["8", "16", "6", "24"], c: 1, exp: "الرمز ** يعني الأس: 2 أس 4 يساوي 16." },
+  { q: "أي اسم متغير مما يلي يُعد غير صحيح في بايثون؟", opts: ["user_1", "_score", "1st_place", "totalAmount"], c: 2, exp: "لا يجوز أن يبدأ اسم المتغير برقم." },
+  { q: "ما ناتج print(17 // 5)؟", opts: ["3.4", "2", "3", "4"], c: 2, exp: "الرمز // يحسب القسمة الصحيحة بدون الكسور." },
+  { q: "ما ناتج print('Python'[-1])؟", opts: ["P", "n", "o", "خطأ برمجي"], c: 1, exp: "الفهرس -1 يشير دائمًا إلى آخر حرف في النص." },
+  { q: "كم عدد الأرقام التي تنتجها range(2, 6)؟", opts: ["4 أرقام (2,3,4,5)", "5 أرقام", "3 أرقام", "6 أرقام"], c: 0, exp: "تبدأ من 2 وتتوقف قبل 6." },
+  { q: "أي دالة تضيف عنصرًا في نهاية القائمة؟", opts: ["add()", "push()", "append()", "insert_end()"], c: 2, exp: "الدالة المعتمدة في قوائم بايثون هي append()." },
+  { q: "ما الكلمة المفتاحية المستخدمة لتعريف دالة جديدة؟", opts: ["func", "function", "def", "lambda_def"], c: 2, exp: "نستخدم def متبوعة باسم الدالة والأقواس." },
+  { q: "ما ناتج print(bool('')) (نص فارغ)؟", opts: ["True", "False", "None", "Error"], c: 1, exp: "النص الفارغ والصفر والقائمة الفارغة قيمتها المنطقية False." },
+  { q: "كيف نلتقط الأخطاء لمنع توقف البرنامج في بايثون؟", opts: ["if / error", "try / catch", "try / except", "check / fail"], c: 2, exp: "تستخدم بايثون ثنائية try و except." },
+  { q: "في البرمجة الكائنية OOP، ما اسم دالة البناء التلقائية؟", opts: ["__start__", "__init__", "constructor", "__main__"], c: 1, exp: "الدالة __init__(self) تُستدعى تلقائيًا عند إنشاء كائن جديد." },
+  { q: "ما ناتج print(len([10, 20, 30, 40]))؟", opts: ["3", "4", "100", "40"], c: 1, exp: "دالة len تعيد عدد عناصر القائمة وهو 4." },
+  { q: "ما رمز باقي القسمة (Modulo) في بايثون؟", opts: ["/", "//", "%", "#"], c: 2, exp: "الرمز % يعيد باقي القسمة ويفيد جدًا في فحص الزوجي والفردي." },
+  { q: "ما ناتج print('hi'.upper())؟", opts: ["Hi", "HI", "hi", "Error"], c: 1, exp: "دالة upper تحول كل حروف النص إلى كبيرة." }
+];
+
+// ==================== الأوسمة ====================
+const BADGES = [
+  { id: "first_run", icon: "⚡", title: "أول شرارة برمجية", desc: "شغّلت أول كود بايثون في المختبر", check: s => s.runs >= 1 },
+  { id: "first_ch", icon: "🎯", title: "قنّاص التحديات", desc: "حللت أول تحدٍ برمجي بنجاح", check: s => s.challenges.length >= 1 },
+  { id: "five_lessons", icon: "📘", title: "متعلم مثابر", desc: "أتممت 5 دروس من الأكاديمية", check: s => s.completed.length >= 5 },
+  { id: "ten_ch", icon: "🔥", title: "محترف الخوارزميات", desc: "حللت 10 تحديات برمجية", check: s => s.challenges.length >= 10 },
+  { id: "exam_pass", icon: "🏅", title: "اجتياز الامتحان", desc: "حققت 10 درجات أو أكثر بالاختبار", check: s => (s.bestExam || 0) >= 10 },
+  { id: "graduate", icon: "👑", title: "خريج PyMaster المعتمد", desc: "أتممت جميع الدروس الـ 17 بالكامل", check: s => s.completed.length >= LESSONS.length }
+];
+
+// ==================== إدارة الحالة والترقية التلقائية ====================
+let state = {
+  studentName: "",
+  completed: [],
+  challenges: [],
+  lastLesson: 0,
+  bestExam: null,
+  xp: 0,
+  runs: 0,
+  streak: 1,
+  lastDate: "",
+  theme: "dark",
+  sound: true,
+  notes: {},
+  snippets: []
 };
 
-function loadProgress(){
-    try{
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if(raw){
-            const parsed = JSON.parse(raw);
-            userProgress.completed = Array.isArray(parsed.completed) ? parsed.completed : [];
-            userProgress.lastLesson = typeof parsed.lastLesson === "number" ? parsed.lastLesson : 0;
-            userProgress.bestQuizScore = typeof parsed.bestQuizScore === "number" ? parsed.bestQuizScore : null;
-            userProgress.theme = parsed.theme === "light" ? "light" : "dark";
-            userProgress.notes = parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {};
-        }
-    }catch(e){}
-}
-
-function saveProgress(){
-    try{
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
-    }catch(e){}
-}
-
-function updateProgressUI(){
-    const doneCount = userProgress.completed.length;
-    const pct = Math.round((doneCount / TOTAL_LESSONS) * 100);
-
-    $("headerProgress").textContent = `📊 ${pct}%`;
-    $("sidebarProgressText").textContent = `${doneCount} / ${TOTAL_LESSONS} (${pct}%)`;
-    $("sidebarProgressBar").style.width = `${pct}%`;
-
-    if(userProgress.bestQuizScore !== null){
-        $("bestQuizBadge").textContent = `🏆 أفضل درجة بالاختبار: ${userProgress.bestQuizScore} / 10`;
-    }else{
-        $("bestQuizBadge").textContent = "🏆 الاختبار النهائي: لم يُجتز بعد";
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_V3);
+    if (raw) {
+      Object.assign(state, JSON.parse(raw));
+    } else {
+      // ترقية تلقائية من الإصدار السابق حتى لا يضيع تقدم المستخدم
+      const oldRaw = localStorage.getItem(OLD_STORAGE_V1);
+      if (oldRaw) {
+        const old = JSON.parse(oldRaw);
+        if (Array.isArray(old.completed)) state.completed = old.completed;
+        if (typeof old.lastLesson === "number") state.lastLesson = Math.min(old.lastLesson, LESSONS.length - 1);
+        if (typeof old.bestQuizScore === "number") state.bestExam = old.bestQuizScore;
+        if (old.theme) state.theme = old.theme;
+        if (old.notes) state.notes = old.notes;
+        state.xp = state.completed.length * 30;
+      }
     }
-
-    const items = document.querySelectorAll(".lesson-item");
-    items.forEach((item, idx) => {
-        const numBox = item.querySelector(".num");
-        const originalNum = numBox.getAttribute("data-num");
-        if(idx < TOTAL_LESSONS){
-            const isDone = userProgress.completed.includes(idx);
-            item.classList.toggle("done", isDone);
-            numBox.textContent = isDone ? "✓" : originalNum;
-        }else{
-            const quizPassed = userProgress.bestQuizScore !== null && userProgress.bestQuizScore >= 7;
-            item.classList.toggle("done", quizPassed);
-            numBox.textContent = quizPassed ? "✓" : originalNum;
-        }
-    });
-}
-
-function toggleComplete(index){
-    const pos = userProgress.completed.indexOf(index);
-    if(pos === -1){
-        userProgress.completed.push(index);
-    }else{
-        userProgress.completed.splice(pos, 1);
+    // تحديث عداد الأيام المتتالية (Streak)
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastDate && state.lastDate !== today) {
+      const diff = (new Date(today) - new Date(state.lastDate)) / 86400000;
+      if (diff === 1) state.streak = (state.streak || 1) + 1;
+      else if (diff > 1) state.streak = 1;
     }
-    saveProgress();
-    updateProgressUI();
-
-    const btn = $("completeLessonBtn");
-    if(btn){
-        const isDone = userProgress.completed.includes(index);
-        btn.classList.toggle("done", isDone);
-        btn.textContent = isDone
-            ? "✅ تم إتمام هذا الدرس بنجاح! (اضغط للإلغاء)"
-            : "⭕ اضغط لتحديد هذا الدرس كمكتمل";
-    }
+    state.lastDate = today;
+    saveState();
+  } catch (e) {}
 }
 
-function saveLessonNote(index, text){
-    userProgress.notes[index] = text;
-    saveProgress();
-    const st = $("noteSaveStatus");
-    if(st){
-        st.textContent = "✓ تم الحفظ تلقائيًا";
-    }
+function saveState() {
+  try { localStorage.setItem(STORAGE_V3, JSON.stringify(state)); } catch (e) {}
 }
 
-let resetConfirmTimer = null;
-function handleResetProgress(){
-    const btn = $("resetBtn");
-    if(btn.dataset.confirm !== "1"){
-        btn.dataset.confirm = "1";
-        btn.textContent = "⚠️ متأكد؟ اضغط مرة أخرى للتأكيد";
-        clearTimeout(resetConfirmTimer);
-        resetConfirmTimer = setTimeout(()=>{
-            btn.dataset.confirm = "0";
-            btn.textContent = "🗑️ تصفير التقدم المحفوظ";
-        }, 3500);
-        return;
-    }
-
-    btn.dataset.confirm = "0";
-    btn.textContent = "🗑️ تصفير التقدم المحفوظ";
-    userProgress = {
-        completed: [],
-        lastLesson: 0,
-        bestQuizScore: null,
-        theme: userProgress.theme,
-        notes: {}
-    };
-    saveProgress();
-    updateProgressUI();
-    showLesson(0);
+function getRankTitle(xp) {
+  if (xp >= 1000) return "أسطورة بايثون 👑";
+  if (xp >= 600) return "مهندس برمجيات 🚀";
+  if (xp >= 300) return "مبرمج متمكن 💻";
+  if (xp >= 100) return "متدرب نشيط ⚡";
+  return "مبتدئ طموح 🌱";
 }
 
-// ==================== الوضع الليلي والنهاري ====================
-
-function applyTheme(){
-    const isLight = userProgress.theme === "light";
-    document.body.classList.toggle("light", isLight);
-    $("themeBtn").textContent = isLight ? "☀️" : "🌙";
+function awardXP(amount, reason) {
+  state.xp = (state.xp || 0) + amount;
+  saveState();
+  refreshGlobalHeader();
+  toast(`🎉 +${amount} XP — ${reason}`);
 }
 
-function toggleTheme(){
-    userProgress.theme = userProgress.theme === "light" ? "dark" : "light";
-    applyTheme();
-    saveProgress();
+// ==================== تحديث الواجهة العامة ====================
+function refreshGlobalHeader() {
+  $("xpChip").textContent = `⚡ ${state.xp} XP`;
+  $("streakChip").textContent = `🔥 ${state.streak} يوم`;
+  $("themeBtn").textContent = state.theme === "light" ? "☀️" : "🌙";
+  $("soundBtn").textContent = state.sound ? "🔊" : "🔇";
+  document.body.classList.toggle("light", state.theme === "light");
+
+  const done = state.completed.length;
+  const pct = Math.round((done / LESSONS.length) * 100);
+  $("sideStudentName").textContent = state.studentName ? `أهلًا، ${state.studentName}` : "يا بطل البرمجة 👋";
+  $("sideRank").textContent = getRankTitle(state.xp);
+  $("sidePctText").textContent = `${done} / ${LESSONS.length} (${pct}%)`;
+  $("sidePctBar").style.width = `${pct}%`;
+  $("sideChallengeText").textContent = `⭐ التحديات المحلولة: ${state.challenges.length} / ${LESSONS.length}`;
 }
 
-function toggleMenu(){
-    $("sidebar").classList.toggle("open");
+function toggleTheme() {
+  state.theme = state.theme === "light" ? "dark" : "light";
+  saveState();
+  refreshGlobalHeader();
+  playTone("click");
 }
 
-// ==================== محتوى الدروس ====================
-
-const lessons = [
-
-// الدرس 1
-`
-<div class="card">
-<h2>🐍 مقدمة عن بايثون</h2>
-<p>بايثون هي واحدة من أسهل وأقوى لغات البرمجة في العالم. اتعملت سنة 1991 على يد <strong>Guido van Rossum</strong>.</p>
-
-<h3>ليه تتعلم بايثون؟</h3>
-<ul>
-<li>🟢 سهلة التعلم والفهم</li>
-<li>🟢 بتمشي على أي نظام تشغيل</li>
-<li>🟢 بتستخدم في الذكاء الاصطناعي</li>
-<li>🟢 بتستخدم في تطوير المواقع</li>
-<li>🟢 بتستخدم في تحليل البيانات</li>
-<li>🟢 بتستخدم في صناعة الألعاب</li>
-<li>🟢 بتستخدم في أتمتة المهام</li>
-<li>🟢 سوق عمل كبير</li>
-</ul>
-
-<h3>إيه اللي نقدر نعمله ببايثون؟</h3>
-<table>
-<tr><th>المجال</th><th>مثال</th></tr>
-<tr><td>المواقع</td><td>Instagram و YouTube بيستخدموا بايثون</td></tr>
-<tr><td>الذكاء الاصطناعي</td><td>أنظمة المحادثة وتعلم الآلة</td></tr>
-<tr><td>الألعاب</td><td>Civilization IV وألعاب الألغاز</td></tr>
-<tr><td>العلوم والفضاء</td><td>Google و NASA</td></tr>
-<tr><td>التطبيقات</td><td>Dropbox و Spotify</td></tr>
-</table>
-
-<h3>خريطة التعلم بالترتيب</h3>
-<p>1. الطباعة ← 2. المتغيرات ← 3. البيانات ← 4. الحساب ← 5. النصوص ← 6. الشروط ← 7. التكرار ← 8. القوائم ← 9. الدوال ← 10. OOP</p>
-
-<div class="tip">
-تقدمك وملاحظاتك في البرنامج بيتحفظوا تلقائيًا على جهازك! يلا نبدأ أول درس عملي.
-</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(0)">البداية</button>
-<button onclick="showLesson(1)">الدرس التالي ←</button>
-</div>
-`,
-
-// الدرس 2
-`
-<div class="card">
-<h2>🖨️ الدالة print</h2>
-<p>الدالة <strong>print</strong> هي أبسط وأول حاجة في بايثون. بتستخدم لطباعة أي حاجة على الشاشة.</p>
-
-<h3>طباعة نص</h3>
-<pre><code>print("مرحبًا بعالم بايثون")</code><span class="code-label">Python</span></pre>
-<div class="output">مرحبًا بعالم بايثون</div>
-
-<h3>طباعة أرقام</h3>
-<pre><code>print(42)
-print(3.14)</code></pre>
-<div class="output">42
-3.14</div>
-
-<h3>طباعة أكتر من حاجة</h3>
-<pre><code>print("اسمي", "أحمد", "وأنا", 20, "سنة")</code></pre>
-<div class="output">اسمي أحمد وأنا 20 سنة</div>
-
-<h3>طباعة أكتر من سطر</h3>
-<pre><code>print("""سطر أول
-سطر تاني
-سطر تالت""")</code></pre>
-<div class="output">سطر أول
-سطر تاني
-سطر تالت</div>
-
-<h3>طباعة رموز خاصة</h3>
-<pre><code>print("hello\\nworld")   # سطر جديد
-print("hello\\tworld")   # مسافة كبيرة
-print("hello\\\\world")  # \\</code></pre>
-<div class="output">hello
-world
-hello	world
-hello\\world</div>
-
-<div class="tip">
-في بايثون مش محتاج فاصلة منقوطة ; في آخر السطر زي لغات تانية.
-</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين 1</h4>
-<p>اطبع الاسم والسن والبلد في 3 سطور مختلفة.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">print("الاسم: أحمد")
-print("السن: 25")
-print("البلد: مصر")</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين 2</h4>
-<p>اطبع شكل المثلث التالي:</p>
-<pre><code>   *
-  ***
- *****</code></pre>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">print("   *")
-print("  ***")
-print(" *****")</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(0)">← السابق</button>
-<button onclick="showLesson(2)">التالي ←</button>
-</div>
-`,
-
-// الدرس 3
-`
-<div class="card">
-<h2>📦 المتغيرات Variables</h2>
-<p>المتغير هو مكان في الذاكرة بنخزن فيه قيمة نقدر نستخدمها بعدين.</p>
-
-<h3>إزاي نعمل متغير</h3>
-<pre><code>name = "أحمد"
-age = 25
-height = 1.75
-is_student = True
-
-print(name)
-print(age)
-print(height)
-print(is_student)</code><span class="code-label">Python</span></pre>
-<div class="output">أحمد
-25
-1.75
-True</div>
-
-<h3>قواعد المتغيرات</h3>
-<table>
-<tr><th>القاعدة</th><th>مثال</th><th>صح / غلط</th></tr>
-<tr><td>يمكن أن يبدأ بحرف</td><td>name</td><td>✅ صح</td></tr>
-<tr><td>يمكن أن يبدأ بـ _</td><td>_name</td><td>✅ صح</td></tr>
-<tr><td>لا يمكن أن يبدأ برقم</td><td>2name</td><td>❌ غلط</td></tr>
-<tr><td>لا يمكن أن يحتوي على مسافة</td><td>my name</td><td>❌ غلط</td></tr>
-<tr><td>يمكن أن يحتوي على _</td><td>my_name</td><td>✅ صح</td></tr>
-<tr><td>حساس لحالة الأحرف</td><td>Name ≠ name</td><td>✅ صح</td></tr>
-</table>
-
-<h3>تغيير قيمة المتغير</h3>
-<pre><code>score = 100
-print(score)
-
-score = 200
-print(score)</code></pre>
-<div class="output">100
-200</div>
-
-<h3>متغيرات متعددة في سطر واحد</h3>
-<pre><code>x, y, z = 10, 20, 30
-print(x, y, z)</code></pre>
-<div class="output">10 20 30</div>
-
-<div class="tip">
-استخدم أسماء واضحة للمتغيرات زي name و age بدل حروف مبهمة.
-</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعمل متغيرات لاسمك وعمرك ومدينتك، وبعدين اطبعهم كلهم في سطر واحد.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">name = "أحمد"
-age = 25
-city = "القاهرة"
-print(name, age, city)</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(1)">← السابق</button>
-<button onclick="showLesson(3)">التالي ←</button>
-</div>
-`,
-
-// الدرس 4
-`
-<div class="card">
-<h2>📊 أنواع البيانات Data Types</h2>
-
-<h3>الأنواع الأساسية</h3>
-<table>
-<tr><th>النوع</th><th>الوصف</th><th>مثال</th></tr>
-<tr><td>int</td><td>أعداد صحيحة</td><td>age = 25</td></tr>
-<tr><td>float</td><td>أعداد عشرية</td><td>price = 19.99</td></tr>
-<tr><td>str</td><td>نصوص</td><td>name = "أحمد"</td></tr>
-<tr><td>bool</td><td>قيم منطقية</td><td>is_active = True</td></tr>
-<tr><td>list</td><td>قائمة</td><td>colors = ["أحمر", "أزرق"]</td></tr>
-<tr><td>dict</td><td>قاموس</td><td>person = {"name": "أحمد"}</td></tr>
-<tr><td>tuple</td><td>مجموعة ثابتة</td><td>point = (3, 5)</td></tr>
-<tr><td>set</td><td>مجموعة غير مكررة</td><td>nums = {1, 2, 3}</td></tr>
-</table>
-
-<h3>معرفة نوع البيانات</h3>
-<pre><code>x = 42
-y = 3.14
-z = "hello"
-b = True
-
-print(type(x))
-print(type(y))
-print(type(z))
-print(type(b))</code><span class="code-label">Python</span></pre>
-<div class="output">&lt;class 'int'&gt;
-&lt;class 'float'&gt;
-&lt;class 'str'&gt;
-&lt;class 'bool'&gt;</div>
-
-<h3>التحويل بين الأنواع</h3>
-<pre><code>print(int("10") + 20)       # 30
-print(str(100) + "200")     # 100200
-print(float("3.5") * 2)     # 7.0</code></pre>
-<div class="output">30
-100200
-7.0</div>
-
-<div class="warning">
-انتبه! لو جربت int("hello") هيطلع خطأ لأن "hello" مش رقم.
-</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعرف نوع البيانات لكل قيمة: 10، 3.14، "بايثون"، True، [1,2,3]</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">print(type(10))        # int
-print(type(3.14))      # float
-print(type("بايثون"))   # str
-print(type(True))      # bool
-print(type([1,2,3]))   # list</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(2)">← السابق</button>
-<button onclick="showLesson(4)">التالي ←</button>
-</div>
-`,
-
-// الدرس 5
-`
-<div class="card">
-<h2>🔢 العمليات الحسابية Arithmetic</h2>
-
-<h3>العمليات الأساسية</h3>
-<pre><code>a = 15
-b = 4
-
-print(a + b)    # جمع: 19
-print(a - b)    # طرح: 11
-print(a * b)    # ضرب: 60
-print(a / b)    # قسمة عادية: 3.75
-print(a // b)   # قسمة صحيحة: 3
-print(a % b)    # باقي القسمة: 3
-print(a ** b)   # أس: 50625</code><span class="code-label">Python</span></pre>
-<div class="output">19
-11
-60
-3.75
-3
-3
-50625</div>
-
-<h3>أولوية العمليات والدوال الرياضية</h3>
-<pre><code>print(2 + 3 * 4)        # 14
-print((2 + 3) * 4)      # 20
-print(abs(-10))         # 10
-print(round(3.7))       # 4
-print(max(10, 20, 30))  # 30
-print(min(10, 20, 30))  # 10</code></pre>
-<div class="output">14
-20
-10
-4
-30
-10</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>احسب مساحة مستطيل طوله 12 وعرضه 8، واطبع باقي قسمة 17 على 5.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">length = 12
-width = 8
-print("المساحة =", length * width)
-print("باقي القسمة =", 17 % 5)</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(3)">← السابق</button>
-<button onclick="showLesson(5)">التالي ←</button>
-</div>
-`,
-
-// الدرس 6
-`
-<div class="card">
-<h2>⌨️ إدخال البيانات input</h2>
-<p>الدالة <strong>input</strong> بتسمح للمستخدم إنه يكتب بيانات من الكيبورد.</p>
-
-<h3>إدخال نص ورقم</h3>
-<pre><code>name = input("ما اسمك؟ ")
-age = int(input("كم عمرك؟ "))
-print("مرحبًا", name, "عمرك", age, "سنة")</code><span class="code-label">Python</span></pre>
-<div class="output">ما اسمك؟ أحمد
-كم عمرك؟ 25
-مرحبًا أحمد عمرك 25 سنة</div>
-
-<div class="warning">
-input بترجع نص دائمًا، فلازم تحوّله بـ int() أو float() قبل العمليات الحسابية.
-</div>
-
-<h3>مثال عملي: آلة حاسبة بسيطة</h3>
-<pre><code>num1 = float(input("أدخل الرقم الأول: "))
-num2 = float(input("أدخل الرقم الثاني: "))
-
-print("الجمع:", num1 + num2)
-print("الطرح:", num1 - num2)
-print("الضرب:", num1 * num2)</code></pre>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اسأل المستخدم عن اسمه وعمره وطوله، وبعدين اعرض المعلومة في رسالة واحدة.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">name = input("اسمك؟ ")
-age = int(input("عمرك؟ "))
-height = float(input("طولك؟ "))
-print(f"اسمك {name} وعمرك {age} وطولك {height}")</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(4)">← السابق</button>
-<button onclick="showLesson(6)">التالي ←</button>
-</div>
-`,
-
-// الدرس 7
-`
-<div class="card">
-<h2>📝 النصوص Strings</h2>
-
-<h3>عمليات مهمة على النصوص</h3>
-<pre><code>text = "Python Programming"
-
-print(len(text))                      # 18
-print(text.upper())                   # PYTHON PROGRAMMING
-print(text.lower())                   # python programming
-print(text.replace("Python", "Java")) # Java Programming
-print(text.split())                   # ['Python', 'Programming']</code><span class="code-label">Python</span></pre>
-
-<h3>تقطيع النصوص Slicing</h3>
-<pre><code>word = "hello"
-print(word[0])    # h
-print(word[-1])   # o
-print(word[0:3])  # hel</code></pre>
-<div class="output">h
-o
-hel</div>
-
-<h3>تنسيق النصوص f-strings</h3>
-<pre><code>name = "أحمد"
-age = 25
-print(f"اسمي {name} والسنة الجاية هبقى {age + 1} سنة")</code></pre>
-<div class="output">اسمي أحمد والسنة الجاية هبقى 26 سنة</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اسأل المستخدم عن جملة، واطبعها بحروف كبيرة واعرف طولها وعدد تكرار حرف a.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">sentence = input("اكتب جملة: ")
-print(sentence.upper())
-print("الطول:", len(sentence))
-print("عدد a:", sentence.lower().count("a"))</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(5)">← السابق</button>
-<button onclick="showLesson(7)">التالي ←</button>
-</div>
-`,
-
-// الدرس 8
-`
-<div class="card">
-<h2>🔀 الشروط if elif else</h2>
-
-<h3>الشكل الأساسي وتعدد الشروط</h3>
-<pre><code>score = 85
-
-if score >= 90:
-    print("ممتاز")
-elif score >= 80:
-    print("جيد جدًا")
-elif score >= 60:
-    print("مقبول")
-else:
-    print("راسب")</code><span class="code-label">Python</span></pre>
-<div class="output">جيد جدًا</div>
-
-<h3>الروابط المنطقية (and / or / not)</h3>
-<pre><code>age = 22
-has_license = True
-
-if age >= 18 and has_license:
-    print("تقدر تسوق العربية")</code></pre>
-<div class="output">تقدر تسوق العربية</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اكتب برنامج يفحص إذا كان الرقم المُدخل زوجي أم فردي.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">num = int(input("أدخل رقم: "))
-if num % 2 == 0:
-    print("زوجي")
-else:
-    print("فردي")</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(6)">← السابق</button>
-<button onclick="showLesson(8)">التالي ←</button>
-</div>
-`,
-
-// الدرس 9
-`
-<div class="card">
-<h2>🔄 الحلقات التكرارية Loops</h2>
-
-<h3>حلقة for</h3>
-<pre><code>for i in range(1, 6):
-    print(i, end=" ")</code><span class="code-label">Python</span></pre>
-<div class="output">1 2 3 4 5</div>
-
-<h3>حلقة while</h3>
-<pre><code>count = 0
-while count < 4:
-    print("العداد:", count)
-    count += 1</code></pre>
-<div class="output">العداد: 0
-العداد: 1
-العداد: 2
-العداد: 3</div>
-
-<h3>break و continue</h3>
-<pre><code>for i in range(10):
-    if i == 5:
-        break
-    if i % 2 == 0:
-        continue
-    print(i, end=" ")</code></pre>
-<div class="output">1 3</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>احسب مجموع الأرقام من 1 لـ 100 باستخدام حلقة for.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">total = 0
-for i in range(1, 101):
-    total += i
-print("المجموع =", total)  # 5050</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(7)">← السابق</button>
-<button onclick="showLesson(9)">التالي ←</button>
-</div>
-`,
-
-// الدرس 10
-`
-<div class="card">
-<h2>📋 القوائم Lists</h2>
-
-<h3>إنشاء وتعديل القوائم</h3>
-<pre><code>colors = ["أحمر", "أزرق"]
-colors.append("أخضر")
-colors.insert(0, "أصفر")
-
-print(colors)
-print("الأول:", colors[0])
-print("العدد:", len(colors))</code><span class="code-label">Python</span></pre>
-<div class="output">['أصفر', 'أحمر', 'أزرق', 'أخضر']
-الأول: أصفر
-العدد: 4</div>
-
-<h3>List Comprehension</h3>
-<pre><code>squares = [i ** 2 for i in range(5)]
-print(squares)</code></pre>
-<div class="output">[0, 1, 4, 9, 16]</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعمل قائمة فيها 5 أسماء، افحص وجود اسم معين، وأضف اسمًا جديدًا.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">names = ["أحمد", "محمد", "سارة", "فاطمة", "علي"]
-if "سارة" in names:
-    print("سارة موجودة")
-names.append("خالد")
-print(names)</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(8)">← السابق</button>
-<button onclick="showLesson(10)">التالي ←</button>
-</div>
-`,
-
-// الدرس 11
-`
-<div class="card">
-<h2>📖 القواميس Dictionaries</h2>
-
-<h3>إنشاء واستخدام القاموس</h3>
-<pre><code>student = {
-    "name": "أحمد",
-    "age": 25,
-    "grade": "A"
+function toggleSound() {
+  state.sound = !state.sound;
+  saveState();
+  refreshGlobalHeader();
 }
 
-student["city"] = "القاهرة"
-
-for key, value in student.items():
-    print(f"{key}: {value}")</code><span class="code-label">Python</span></pre>
-<div class="output">name: أحمد
-age: 25
-grade: A
-city: القاهرة</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعمل قاموس لبيانات 3 طلاب وابحث عن طالب بالاسم.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">students = {
-    "أحمد": {"age": 20, "grade": "A"},
-    "سارة": {"age": 22, "grade": "B"},
-    "محمد": {"age": 21, "grade": "A"}
-}
-name = input("أدخل اسم الطالب: ")
-print(students.get(name, "غير موجود"))</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(9)">← السابق</button>
-<button onclick="showLesson(11)">التالي ←</button>
-</div>
-`,
-
-// الدرس 12
-`
-<div class="card">
-<h2>⚙️ الدوال Functions</h2>
-
-<h3>تعريف واستدعاء الدوال</h3>
-<pre><code>def greet(name, greeting="مرحبًا"):
-    return f"{greeting} {name}"
-
-print(greet("أحمد"))
-print(greet("سارة", "أهلًا"))</code><span class="code-label">Python</span></pre>
-<div class="output">مرحبًا أحمد
-أهلًا سارة</div>
-
-<h3>دالة فحص الأعداد الأولية</h3>
-<pre><code>def is_prime(n):
-    if n < 2:
-        return False
-    for i in range(2, int(n**0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
-
-print(is_prime(7))   # True
-print(is_prime(10))  # False</code></pre>
-<div class="output">True
-False</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعمل دالة تحسب المسافة بين نقطتين (x1, y1) و (x2, y2).</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">import math
-
-def distance(x1, y1, x2, y2):
-    return math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
-
-print(distance(0, 0, 3, 4))  # 5.0</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(10)">← السابق</button>
-<button onclick="showLesson(12)">التالي ←</button>
-</div>
-`,
-
-// الدرس 13
-`
-<div class="card">
-<h2>📁 التعامل مع الملفات Files</h2>
-
-<h3>الكتابة والقراءة من ملف نصي</h3>
-<pre><code>with open("test.txt", "w", encoding="utf-8") as f:
-    f.write("مرحبًا يا بايثون\\nسطر تاني")
-
-with open("test.txt", "r", encoding="utf-8") as f:
-    print(f.read())</code><span class="code-label">Python</span></pre>
-<div class="output">مرحبًا يا بايثون
-سطر تاني</div>
-
-<h3>التعامل مع ملفات JSON</h3>
-<pre><code>import json
-
-data = {"name": "أحمد", "age": 25}
-with open("data.json", "w", encoding="utf-8") as f:
-    json.dump(data, f, ensure_ascii=False)</code></pre>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>احفظ قائمة أسماء طلاب في ملف نصي ثم اقرأها سطرًا بسطر.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">students = ["أحمد", "سارة", "محمد"]
-with open("students.txt", "w", encoding="utf-8") as f:
-    for s in students:
-        f.write(s + "\\n")
-
-with open("students.txt", "r", encoding="utf-8") as f:
-    for line in f:
-        print(line.strip())</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(11)">← السابق</button>
-<button onclick="showLesson(13)">التالي ←</button>
-</div>
-`,
-
-// الدرس 14
-`
-<div class="card">
-<h2>🛡️ معالجة الأخطاء Error Handling</h2>
-
-<h3>استخدام try / except / finally</h3>
-<pre><code>try:
-    num = int(input("أدخل رقمًا: "))
-    print(100 / num)
-except ValueError:
-    print("من فضلك أدخل أرقامًا فقط!")
-except ZeroDivisionError:
-    print("لا يمكن القسمة على صفر!")
-finally:
-    print("انتهت العملية")</code><span class="code-label">Python</span></pre>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعمل آلة قسمة محمية ضد إدخال الحروف أو القسمة على صفر.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">try:
-    a = float(input("الرقم الأول: "))
-    b = float(input("الرقم الثاني: "))
-    print("الناتج:", a / b)
-except ValueError:
-    print("إدخال غير صحيح")
-except ZeroDivisionError:
-    print("القسمة على صفر غير مسموحة")</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(12)">← السابق</button>
-<button onclick="showLesson(14)">التالي ←</button>
-</div>
-`,
-
-// الدرس 15
-`
-<div class="card">
-<h2>🏗️ البرمجة الكائنية OOP</h2>
-
-<h3>الكلاس والوراثة</h3>
-<pre><code>class Animal:
-    def __init__(self, name):
-        self.name = name
-
-class Dog(Animal):
-    def speak(self):
-        print(f"{self.name}: ووف ووف!")
-
-dog = Dog("ريكس")
-dog.speak()</code><span class="code-label">Python</span></pre>
-<div class="output">ريكس: ووف ووف!</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعمل كلاس Car فيه الماركة والسرعة ودالة للتسريع.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">class Car:
-    def __init__(self, brand, speed=0):
-        self.brand = brand
-        self.speed = speed
-
-    def accelerate(self, val):
-        self.speed += val
-        print(f"سرعة {self.brand}: {self.speed} كم/س")
-
-c = Car("تويوتا")
-c.accelerate(60)</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(13)">← السابق</button>
-<button onclick="showLesson(15)">التالي ←</button>
-</div>
-`,
-
-// الدرس 16
-`
-<div class="card">
-<h2>📚 المكتبات والموديولات Libraries</h2>
-
-<h3>استخدام المكتبات المدمجة</h3>
-<pre><code>import math
-import random
-from datetime import datetime
-
-print(math.sqrt(16))
-print(random.randint(1, 100))
-print(datetime.now().strftime("%Y-%m-%d"))</code><span class="code-label">Python</span></pre>
-
-<div class="tip">
-لتثبيت أي مكتبة خارجية نكتب في التيرمينال: pip install requests
-</div>
-</div>
-
-<div class="exercise">
-<h4>🏋️ تمرين</h4>
-<p>اعمل لعبة تخمين رقم عشوائي بين 1 و 100.</p>
-<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">اضغط لعرض الحل</button>
-<div class="solution">import random
-
-secret = random.randint(1, 100)
-while True:
-    g = int(input("خمّن الرقم: "))
-    if g < secret:
-        print("أكبر!")
-    elif g > secret:
-        print("أصغر!")
-    else:
-        print("صح! 🎉")
-        break</div>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(14)">← السابق</button>
-<button onclick="showLesson(16)">التالي ←</button>
-</div>
-`,
-
-// الدرس 17
-`
-<div class="card">
-<h2>🚀 مشاريع عملية كاملة</h2>
-
-<h3>مشروع 1: نظام إدارة الطلاب</h3>
-<pre><code>students = []
-
-def add_student(name, grade):
-    students.append({"name": name, "grade": grade})
-
-def show_average():
-    if students:
-        avg = sum(s["grade"] for s in students) / len(students)
-        print(f"متوسط الدرجات: {avg:.1f}")
-
-add_student("أحمد", 95)
-add_student("سارة", 88)
-show_average()</code><span class="code-label">Python</span></pre>
-<div class="output">متوسط الدرجات: 91.5</div>
-
-<h3>مشروع 2: لعبة حجر ورقة مقص</h3>
-<pre><code>import random
-
-choices = ["حجر", "ورقة", "مقص"]
-player = input("اختار (حجر/ورقة/مقص): ")
-comp = random.choice(choices)
-print("الكمبيوتر اختار:", comp)
-
-if player == comp:
-    print("تعادل!")
-elif (player == "حجر" and comp == "مقص") or \\
-     (player == "ورقة" and comp == "حجر") or \\
-     (player == "مقص" and comp == "ورقة"):
-    print("أنت كسبت! 🎉")
-else:
-    print("الكمبيوتر كسب!")</code></pre>
-</div>
-
-<div class="nav-btns">
-<button onclick="showLesson(15)">← السابق</button>
-<button onclick="showQuiz()">الاختبار النهائي ←</button>
-</div>
-`,
-
-// الدرس 18: الاختبار النهائي
-`
-<div class="card">
-<h2>📝 الاختبار النهائي</h2>
-<p>اختبر معلوماتك في بايثون بـ 10 أسئلة (أعلى نتيجة بتتحفظ تلقائيًا).</p>
-<div class="progress-bar">
-    <div class="progress-fill" id="quizProgress" style="width:0%"></div>
-</div>
-<p id="quizScore">النتيجة الحالية: 0 / 10</p>
-
-<div id="quizArea"></div>
-
-<div class="nav-btns">
-<button onclick="showLesson(16)">← العودة للدروس</button>
-<button onclick="startQuiz()">🔄 إعادة الاختبار</button>
-</div>
-</div>
-`
-];
-
-// ==================== عرض الدروس وحقن صندوق الحفظ ====================
-
-function buildTrackerHTML(index){
-    const isDone = userProgress.completed.includes(index);
-    const savedNote = (userProgress.notes[index] || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-    return `
-    <div class="tracker-box">
-        <button id="completeLessonBtn" class="complete-btn ${isDone ? 'done' : ''}" onclick="toggleComplete(${index})">
-            ${isDone ? '✅ تم إتمام هذا الدرس بنجاح! (اضغط للإلغاء)' : '⭕ اضغط لتحديد هذا الدرس كمكتمل'}
-        </button>
-        <div class="notes-area">
-            <div class="notes-header">
-                <span>📝 ملاحظاتك الشخصية على هذا الدرس:</span>
-                <span class="save-status" id="noteSaveStatus">${savedNote ? '✓ محفوظة' : ''}</span>
-            </div>
-            <textarea class="notes-input" placeholder="اكتب ملخصك أو أي كود تحب تفتكره هنا... (بيتحفظ لوحده تلقائيًا)" oninput="saveLessonNote(${index}, this.value)">${savedNote}</textarea>
-        </div>
-    </div>
-    `;
+function toggleDrawer() {
+  $("sidebar").classList.toggle("open");
 }
 
-function showLesson(index){
-    let html = lessons[index];
-    if(index < TOTAL_LESSONS){
-        html = html.replace('<div class="nav-btns">', buildTrackerHTML(index) + '<div class="nav-btns">');
-    }
+function switchView(view) {
+  document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+  const target = $("view-" + view);
+  if (target) target.classList.add("active");
 
-    $("content").innerHTML = html;
+  document.querySelectorAll(".nav-tab, .b-nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === view);
+  });
 
-    const items = document.querySelectorAll(".lesson-item");
-    items.forEach((item, i) => {
-        item.classList.toggle("active", i === index);
-    });
-
-    userProgress.lastLesson = index;
-    saveProgress();
-    updateProgressUI();
-
+  // إظهار القائمة الجانبية في الأكاديمية فقط على الشاشات الكبيرة
+  if (window.innerWidth > 900) {
+    $("sidebar").style.display = view === "academy" ? "block" : "none";
+  } else {
     $("sidebar").classList.remove("open");
-    window.scrollTo(0, 0);
+  }
+
+  if (view === "ide") {
+    updateLineNums("ideCode", "ideLineNums");
+    renderSavedSnippets();
+    updateEngineBadge();
+  } else if (view === "cheatsheet") {
+    renderCheatSheet($("refSearch").value);
+  } else if (view === "exam") {
+    initExamView();
+  } else if (view === "profile") {
+    renderProfileView();
+  }
+
+  playTone("click");
+  window.scrollTo(0, 0);
 }
 
-function showQuiz(){
-    showLesson(lessons.length - 1);
-    startQuiz();
-}
+// ==================== عرض القائمة الجانبية والدروس ====================
+function renderSidebar(query = "") {
+  const q = query.trim().toLowerCase();
+  let html = "";
+  let lastTrack = "";
 
-// ==================== الاختبار النهائي ====================
-
-const quizQuestions = [
-    { q: "ما ناتج print(5 + 3)؟", options: ["53", "8", "15", "Error"], correct: 1 },
-    { q: "ما نوع البيانات: x = \"hello\"؟", options: ["int", "float", "str", "bool"], correct: 2 },
-    { q: "ما ناتج print(2 ** 3)؟", options: ["6", "5", "8", "9"], correct: 2 },
-    { q: "أي دالة بتستخدم لإدخال البيانات؟", options: ["print", "input", "len", "type"], correct: 1 },
-    { q: "ما ناتج print(len(\"Python\"))؟", options: ["5", "6", "7", "Error"], correct: 1 },
-    { q: "أي رمز يمثل باقي القسمة؟", options: ["/", "//", "%", "**"], correct: 2 },
-    { q: "ما ناتج print(type(3.14))؟", options: ["int", "float", "str", "bool"], correct: 1 },
-    { q: "إيه الأرقام الناتجة من range(0, 5)؟", options: ["0,1,2,3,4,5", "0,1,2,3,4", "1,2,3,4,5", "0,1,2,3"], correct: 1 },
-    { q: "إزاي نعرّف دالة في بايثون؟", options: ["function greet()", "def greet():", "func greet()", "make greet()"], correct: 1 },
-    { q: "ما ناتج print(\"hello\".upper())؟", options: ["HELLO", "Hello", "hello", "Error"], correct: 0 }
-];
-
-let quizIndex = 0;
-let quizScoreVal = 0;
-
-function startQuiz(){
-    quizIndex = 0;
-    quizScoreVal = 0;
-    if($("quizScore")) $("quizScore").textContent = "النتيجة الحالية: 0 / 10";
-    if($("quizProgress")) $("quizProgress").style.width = "0%";
-    showQuizQuestion();
-}
-
-function showQuizQuestion(){
-    if(quizIndex >= quizQuestions.length){
-        if(userProgress.bestQuizScore === null || quizScoreVal > userProgress.bestQuizScore){
-            userProgress.bestQuizScore = quizScoreVal;
-            saveProgress();
-            updateProgressUI();
-        }
-
-        $("quizArea").innerHTML = `
-            <div class="card" style="text-align:center;">
-                <h2>🏆 النتيجة النهائية</h2>
-                <h1 style="font-size:56px;color:#b794ff;">${quizScoreVal} / 10</h1>
-                <p style="color:#ffd447;font-weight:bold;">أعلى درجة مسجلة لك: ${userProgress.bestQuizScore} / 10</p>
-                <p style="font-size:19px;margin-top:10px;">
-                    ${quizScoreVal === 10 ? "🔥 ممتاز! إنت محترف بايثون" :
-                      quizScoreVal >= 7 ? "👏 كويس جدًا! استمر" :
-                      quizScoreVal >= 5 ? "💪 مستواك متوسط، راجع الدروس" :
-                      "📚 راجع الدروس وجرب تاني"}
-                </p>
-                <button class="btn-show" onclick="startQuiz()">إعادة الاختبار</button>
-            </div>
-        `;
-        return;
+  LESSONS.forEach((les, idx) => {
+    if (q && !les.title.toLowerCase().includes(q) && !les.track.toLowerCase().includes(q)) return;
+    if (les.track !== lastTrack) {
+      lastTrack = les.track;
+      html += `<div class="track-header">${les.track}</div>`;
     }
+    const isDone = state.completed.includes(idx);
+    const isChDone = state.challenges.includes(idx);
+    const isActive = state.lastLesson === idx;
+    html += `
+      <div class="lesson-row ${isDone ? "done" : ""} ${isActive ? "active" : ""}" onclick="openLesson(${idx})">
+        <div class="l-badge">${isDone ? "✓" : idx + 1}</div>
+        <div>${les.title}</div>
+        <span class="ch-star" title="حالة التحدي البرمجي">${isChDone ? "⭐" : ""}</span>
+      </div>`;
+  });
 
-    const q = quizQuestions[quizIndex];
-    let html = `
-        <div class="card">
-            <h3>السؤال ${quizIndex + 1} من ${quizQuestions.length}</h3>
-            <p style="font-size:18px;margin:16px 0;">${q.q}</p>
-    `;
+  $("lessonListContainer").innerHTML = html || `<p style="padding:16px;color:var(--text-muted);font-size:13px;">لا توجد دروس مطابقة للبحث.</p>`;
+}
 
-    q.options.forEach((opt, i) => {
-        html += `<button class="quiz-option" onclick="checkQuizAnswer(${i})">${opt}</button>`;
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function openLesson(idx) {
+  state.lastLesson = idx;
+  saveState();
+  renderSidebar($("lessonSearch").value);
+  $("sidebar").classList.remove("open");
+
+  const les = LESSONS[idx];
+  const isDone = state.completed.includes(idx);
+  const isChDone = state.challenges.includes(idx);
+  const savedNote = escapeHtml(state.notes[idx] || "");
+
+  let examplesHtml = "";
+  les.examples.forEach((ex, exIdx) => {
+    const encoded = encodeURIComponent(ex.code);
+    examplesHtml += `
+      <div class="code-block">
+        <div class="code-head">
+          <span class="code-title">🐍 ${ex.title}</span>
+          <div class="code-actions">
+            <button class="mini-btn" onclick="copyText(decodeURIComponent('${encoded}'))">📋 نسخ</button>
+            <button class="mini-btn run" onclick="sendToStudio(decodeURIComponent('${encoded}'))">▶ جرب في المختبر</button>
+          </div>
+        </div>
+        <pre>${escapeHtml(ex.code)}</pre>
+      </div>`;
+  });
+
+  const chStarter = escapeHtml(les.challenge.starter);
+
+  $("lessonContentArea").innerHTML = `
+    <div class="card">
+      <div class="lesson-meta">
+        <span class="track-pill">${les.track} • درس ${idx + 1} من ${LESSONS.length}</span>
+        <span class="xp-pill">${isChDone ? "⭐ التحدي مكتمل (+50 XP)" : "🎯 تحدي الدرس: +50 XP"}</span>
+      </div>
+      <h2>${les.title}</h2>
+      ${les.body}
+      <div class="tip-box">💡 <strong>نصيحة محترف:</strong> ${les.tip}</div>
+      <h3>أمثلة تطبيقية جاهزة للتشغيل</h3>
+      ${examplesHtml}
+    </div>
+
+    <!-- بطاقة التحدي التفاعلي -->
+    <div class="challenge-card">
+      <h3>🎯 التحدي العملي التفاعلي ${isChDone ? "✅" : ""}</h3>
+      <p style="margin-bottom:12px;">${les.challenge.prompt}</p>
+
+      <div class="ide-wrapper">
+        <div class="symbol-bar">
+          <button class="sym-key" onclick="insertAtCursor('chCode','    ')">Tab ⇥</button>
+          <button class="sym-key" onclick="insertAtCursor('chCode','print()')">print()</button>
+          <button class="sym-key" onclick="insertAtCursor('chCode','(')">(</button>
+          <button class="sym-key" onclick="insertAtCursor('chCode',')')">)</button>
+          <button class="sym-key" onclick="insertAtCursor('chCode','&quot;')">&quot;</button>
+          <button class="sym-key" onclick="insertAtCursor('chCode',':')">:</button>
+          <button class="sym-key" onclick="insertAtCursor('chCode','=')">=</button>
+          <button class="sym-key" onclick="insertAtCursor('chCode','+')">+</button>
+        </div>
+        <div class="editor-area" style="min-height:140px;">
+          <div class="line-nums" id="chLineNums">1</div>
+          <textarea id="chCode" class="code-textarea" style="min-height:140px;" spellcheck="false" oninput="updateLineNums('chCode','chLineNums')" onkeydown="handleTabKey(event)">${chStarter}</textarea>
+        </div>
+        <div class="terminal-box">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn-primary" onclick="verifyLessonChallenge(${idx})">▶ تشغيل والتحقق من الحل</button>
+            <button class="mini-btn" onclick="toast('💡 تلميح: ' + LESSONS[${idx}].challenge.hint)">💡 تلميح</button>
+          </div>
+          <div class="term-output" id="chOutput" style="min-height:42px;">بانتظار تشغيل كود التحدي...</div>
+        </div>
+      </div>
+      <div class="grade-banner" id="chGradeBanner"></div>
+    </div>
+
+    <!-- حفظ الدرس والملاحظات -->
+    <div class="card">
+      <div class="complete-bar">
+        <button class="complete-toggle ${isDone ? "done" : ""}" id="lessonDoneBtn" onclick="toggleLessonComplete(${idx})">
+          ${isDone ? "✅ تم إتمام هذا الدرس بنجاح (اضغط للإلغاء)" : "⭕ تحديد هذا الدرس كمكتمل (+30 XP)"}
+        </button>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;color:var(--text-muted);">
+          <span>📝 ملاحظاتك وملخصك الشخصي لهذا الدرس:</span>
+          <span id="noteSavedTag" style="color:var(--success);">${savedNote ? "✓ محفوظة تلقائيًا" : ""}</span>
+        </div>
+        <textarea class="notes-box" placeholder="اكتب ملاحظاتك أو الأكواد المهمة هنا، تُحفظ تلقائيًا..." oninput="saveNote(${idx}, this.value)">${savedNote}</textarea>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <button class="btn-sec" style="flex:1;" ${idx === 0 ? "disabled" : ""} onclick="openLesson(${idx - 1})">→ الدرس السابق</button>
+        <button class="btn-primary" style="flex:1;" onclick="${idx < LESSONS.length - 1 ? `openLesson(${idx + 1})` : `switchView('exam')`}">
+          ${idx < LESSONS.length - 1 ? "الدرس التالي ←" : "الانتقال للاختبار الشامل 📝"}
+        </button>
+      </div>
+    </div>
+  `;
+
+  updateLineNums("chCode", "chLineNums");
+  window.scrollTo(0, 0);
+}
+
+function toggleLessonComplete(idx) {
+  const pos = state.completed.indexOf(idx);
+  if (pos === -1) {
+    state.completed.push(idx);
+    playTone("success");
+    awardXP(30, "إتمام درس جديد!");
+  } else {
+    state.completed.splice(pos, 1);
+    saveState();
+  }
+  openLesson(idx);
+  refreshGlobalHeader();
+}
+
+function saveNote(idx, val) {
+  state.notes[idx] = val;
+  saveState();
+  const tag = $("noteSavedTag");
+  if (tag) tag.textContent = "✓ تم الحفظ تلقائيًا";
+}
+
+// ==================== أدوات المحرر الذكي ====================
+function updateLineNums(taId, numsId) {
+  const ta = $(taId);
+  const nums = $(numsId);
+  if (!ta || !nums) return;
+  const count = ta.value.split("\n").length;
+  let s = "";
+  for (let i = 1; i <= count; i++) s += i + (i < count ? "\n" : "");
+  nums.textContent = s;
+}
+
+function handleTabKey(e) {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    insertAtCursor(e.target.id, "    ");
+  }
+}
+
+function insertAtCursor(taId, text) {
+  const ta = $(taId);
+  if (!ta) return;
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  ta.value = ta.value.substring(0, start) + text + ta.value.substring(end);
+  const cursorOffset = text.endsWith("()") ? text.length - 1 : text.length;
+  ta.selectionStart = ta.selectionEnd = start + cursorOffset;
+  ta.focus();
+  ta.dispatchEvent(new Event("input"));
+}
+
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast("📋 تم نسخ الكود!"));
+  } else {
+    const t = document.createElement("textarea");
+    t.value = txt;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+    toast("📋 تم نسخ الكود!");
+  }
+}
+
+function sendToStudio(code) {
+  switchView("ide");
+  $("ideCode").value = code;
+  updateLineNums("ideCode", "ideLineNums");
+  executeStudioCode();
+}
+
+// ==================== محرك تشغيل بايثون المزدوج (Skulpt + محرك أوفلاين مدمج) ====================
+function updateEngineBadge() {
+  const el = $("engineStatusLabel");
+  if (!el) return;
+  if (window.Sk && window.Sk.builtinFiles) {
+    el.innerHTML = "🟢 محرك Python 3 القياسي نشط بالكامل";
+  } else {
+    el.innerHTML = "⚡ محرك بايثون المحلي المدمج (يعمل بدون إنترنت)";
+  }
+}
+
+function promptTerminalInput(promptText, inputRowId, inputFieldId, submitBtnId, outputEl) {
+  return new Promise(resolve => {
+    if (promptText) outputEl.textContent += promptText;
+    const row = $(inputRowId);
+    const field = $(inputFieldId);
+    const btn = $(submitBtnId);
+    if (!row || !field || !btn) {
+      resolve("");
+      return;
+    }
+    row.classList.add("show");
+    field.value = "";
+    field.focus();
+
+    const finish = () => {
+      const val = field.value;
+      row.classList.remove("show");
+      outputEl.textContent += val + "\n";
+      btn.onclick = null;
+      field.onkeydown = null;
+      resolve(val);
+    };
+    btn.onclick = finish;
+    field.onkeydown = e => { if (e.key === "Enter") finish(); };
+  });
+}
+
+// محرك الطوارئ الأوفلاين (يشغل أساسيات بايثون لو لم يتوفر إنترنت لتحميل Skulpt)
+async function runOfflineMiniPython(code, onOut, onInput) {
+  const env = {
+    len: x => x.length,
+    int: x => { const v = parseInt(x, 10); if (isNaN(v)) throw new Error("ValueError"); return v; },
+    float: x => { const v = parseFloat(x); if (isNaN(v)) throw new Error("ValueError"); return v; },
+    str: x => String(x),
+    abs: Math.abs,
+    round: Math.round,
+    max: (...a) => Math.max(...(Array.isArray(a[0]) ? a[0] : a)),
+    min: (...a) => Math.min(...(Array.isArray(a[0]) ? a[0] : a)),
+    sum: arr => arr.reduce((a, b) => a + b, 0),
+    bool: x => Boolean(x && (!(Array.isArray(x)) || x.length > 0)),
+    type: x => typeof x === "number" ? (Number.isInteger(x) ? "<class 'int'>" : "<class 'float'>") : typeof x === "string" ? "<class 'str'>" : typeof x === "boolean" ? "<class 'bool'>" : "<class 'object'>",
+    range: (a, b, s = 1) => {
+      let start = b === undefined ? 0 : a;
+      let end = b === undefined ? a : b;
+      const res = [];
+      for (let i = start; s > 0 ? i < end : i > end; i += s) res.push(i);
+      return res;
+    },
+    math: { sqrt: Math.sqrt, pi: Math.PI, floor: Math.floor, ceil: Math.ceil, pow: Math.pow },
+    random: { randint: (a, b) => Math.floor(Math.random() * (b - a + 1)) + a, choice: arr => arr[Math.floor(Math.random() * arr.length)] }
+  };
+
+  function evalExpr(expr) {
+    let js = expr.trim();
+    if (!js) return undefined;
+    // f-strings
+    js = js.replace(/f(["'])(.*?)\1/g, (_, q, body) => {
+      return "`" + body.replace(/\{([^}]+)\}/g, (__, inner) => "${" + transpileExpr(inner) + "}") + "`";
     });
+    js = transpileExpr(js);
+    const keys = Object.keys(env);
+    const vals = Object.values(env);
+    return Function(...keys, `"use strict"; return (${js});`)(...vals);
+  }
 
-    html += `<div class="quiz-feedback" id="feedback"></div></div>`;
-    $("quizArea").innerHTML = html;
+  function transpileExpr(s) {
+    return s
+      .replace(/\/\//g, "__FDIV__")
+      .replace(/\bTrue\b/g, "true")
+      .replace(/\bFalse\b/g, "false")
+      .replace(/\bNone\b/g, "null")
+      .replace(/\band\b/g, "&&")
+      .replace(/\bor\b/g, "||")
+      .replace(/\bnot\s+/g, "!")
+      .replace(/\.upper\(\)/g, ".toUpperCase()")
+      .replace(/\.lower\(\)/g, ".toLowerCase()")
+      .replace(/\.strip\(\)/g, ".trim()")
+      .replace(/\.append\(/g, ".push(")
+      .replace(/([^\s]+)\s*__FDIV__\s*([^\s)]+)/g, "Math.floor($1 / $2)");
+  }
+
+  const rawLines = code.split(/\r?\n/);
+  const lines = [];
+  for (let raw of rawLines) {
+    // إزالة التعليقات خارج النصوص
+    let inQ = null, clean = "";
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      if ((ch === '"' || ch === "'") && raw[i - 1] !== "\\") {
+        if (!inQ) inQ = ch; else if (inQ === ch) inQ = null;
+      }
+      if (ch === "#" && !inQ) break;
+      clean += ch;
+    }
+    if (clean.trim()) {
+      const indent = clean.match(/^\s*/)[0].length;
+      lines.push({ indent, text: clean.trim() });
+    }
+  }
+
+  let guard = 0;
+  async function execBlock(start, end, baseIndent) {
+    let i = start;
+    while (i < end) {
+      if (++guard > 4000) throw new Error("تجاوز الحد الأقصى للتكرار");
+      const line = lines[i];
+      if (line.indent < baseIndent) break;
+      const t = line.text;
+
+      if (t.startsWith("import ") || t.startsWith("from ")) {
+        i++; continue;
+      }
+
+      // دالة بسيطة def
+      if (t.startsWith("def ") && t.endsWith(":")) {
+        const m = t.match(/^def\s+([a-zA-Z_]\w*)\(([^)]*)\):$/);
+        const fnName = m[1];
+        const params = m[2].split(",").map(p => p.trim()).filter(Boolean);
+        let j = i + 1;
+        while (j < end && lines[j].indent > line.indent) j++;
+        const bodySlice = lines.slice(i + 1, j);
+        env[fnName] = (...args) => {
+          const backup = {};
+          params.forEach((p, idx) => { backup[p] = env[p]; env[p] = args[idx]; });
+          let retVal = undefined;
+          for (const bl of bodySlice) {
+            if (bl.text.startsWith("return ")) {
+              retVal = evalExpr(bl.text.slice(7));
+              break;
+            } else if (bl.text.startsWith("print(") && bl.text.endsWith(")")) {
+              const inner = bl.text.slice(6, -1);
+              const out = evalExpr("[" + inner + "]").map(v => typeof v === "boolean" ? (v ? "True" : "False") : v).join(" ");
+              onOut(out + "\n");
+            }
+          }
+          params.forEach(p => { env[p] = backup[p]; });
+          return retVal;
+        };
+        i = j; continue;
+      }
+
+      // حلقة for
+      if (t.startsWith("for ") && t.endsWith(":")) {
+        const m = t.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+(.+):$/);
+        const varName = m[1];
+        const iter = evalExpr(m[2]);
+        let j = i + 1;
+        while (j < end && lines[j].indent > line.indent) j++;
+        for (const item of iter) {
+          env[varName] = item;
+          await execBlock(i + 1, j, lines[i + 1] ? lines[i + 1].indent : line.indent + 4);
+        }
+        i = j; continue;
+      }
+
+      // جملة شرطية if / elif / else
+      if (t.startsWith("if ") && t.endsWith(":")) {
+        const branches = [];
+        let cur = i;
+        while (cur < end) {
+          const ct = lines[cur].text;
+          let cond = null;
+          if (ct.startsWith("if ") && cur === i) cond = ct.slice(3, -1);
+          else if (ct.startsWith("elif ") && lines[cur].indent === line.indent) cond = ct.slice(5, -1);
+          else if (ct === "else:" && lines[cur].indent === line.indent) cond = "True";
+          else break;
+
+          let next = cur + 1;
+          while (next < end && lines[next].indent > line.indent) next++;
+          branches.push({ cond, s: cur + 1, e: next });
+          cur = next;
+        }
+        for (const br of branches) {
+          if (evalExpr(br.cond)) {
+            if (br.s < br.e) await execBlock(br.s, br.e, lines[br.s].indent);
+            break;
+          }
+        }
+        i = cur; continue;
+      }
+
+      // try / except مبسط
+      if (t === "try:") {
+        let j = i + 1;
+        while (j < end && lines[j].indent > line.indent) j++;
+        let exStart = -1, exEnd = j;
+        if (j < end && lines[j].text.startsWith("except")) {
+          exStart = j + 1;
+          exEnd = exStart;
+          while (exEnd < end && lines[exEnd].indent > line.indent) exEnd++;
+        }
+        try {
+          await execBlock(i + 1, j, lines[i + 1].indent);
+        } catch (err) {
+          if (exStart !== -1 && exStart < exEnd) await execBlock(exStart, exEnd, lines[exStart].indent);
+        }
+        i = exEnd; continue;
+      }
+
+      // print(...)
+      if (t.startsWith("print(") && t.endsWith(")")) {
+        const inner = t.slice(6, -1).trim();
+        if (!inner) {
+          onOut("\n");
+        } else {
+          const vals = evalExpr("[" + inner + "]");
+          onOut(vals.map(v => typeof v === "boolean" ? (v ? "True" : "False") : Array.isArray(v) ? JSON.stringify(v) : v).join(" ") + "\n");
+        }
+        i++; continue;
+      }
+
+      // input(...) داخل متغير
+      if (t.includes("input(")) {
+        const m = t.match(/^([a-zA-Z_]\w*)\s*=\s*(int|float)?\s*\(?\s*input\((.*)\)\s*\)?$/);
+        if (m) {
+          const varName = m[1];
+          const cast = m[2];
+          const pTxt = m[3] ? evalExpr(m[3]) : "";
+          const userVal = await onInput(pTxt);
+          env[varName] = cast === "int" ? parseInt(userVal, 10) : cast === "float" ? parseFloat(userVal) : userVal;
+          i++; continue;
+        }
+      }
+
+      // إسناد متغير
+      const assignMatch = t.match(/^([a-zA-Z_]\w*(?:\[[^\]]+\])?)\s*(\+=|-=|\*=|=)\s*(.+)$/);
+      if (assignMatch && !t.includes("==")) {
+        const lhs = assignMatch[1];
+        const op = assignMatch[2];
+        const rhsVal = evalExpr(assignMatch[3]);
+        if (lhs.includes("[")) {
+          const bm = lhs.match(/^([a-zA-Z_]\w*)\[(.+)\]$/);
+          env[bm[1]][evalExpr(bm[2])] = rhsVal;
+        } else {
+          if (op === "=") env[lhs] = rhsVal;
+          else if (op === "+=") env[lhs] += rhsVal;
+          else if (op === "-=") env[lhs] -= rhsVal;
+          else if (op === "*=") env[lhs] *= rhsVal;
+        }
+        i++; continue;
+      }
+
+      evalExpr(t);
+      i++;
+    }
+  }
+
+  await execBlock(0, lines.length, 0);
 }
 
-function checkQuizAnswer(index){
-    const q = quizQuestions[quizIndex];
-    const buttons = document.querySelectorAll(".quiz-option");
-    buttons.forEach(b => b.disabled = true);
-    buttons[q.correct].classList.add("correct");
+async function runPythonUniversal(code, outputEl, inputRowId, inputFieldId, submitBtnId) {
+  outputEl.classList.remove("err");
+  outputEl.textContent = "";
+  let collected = "";
+  const t0 = performance.now();
 
-    if(index === q.correct){
-        quizScoreVal++;
-        $("feedback").textContent = "✅ إجابة صحيحة!";
-        $("feedback").style.background = "#0d4a2e";
-        $("feedback").style.color = "#34d399";
-    }else{
-        buttons[index].classList.add("wrong");
-        $("feedback").textContent = "❌ إجابة خاطئة";
-        $("feedback").style.background = "#4a1d2e";
-        $("feedback").style.color = "#fb7185";
+  try {
+    if (window.Sk && window.Sk.builtinFiles) {
+      Sk.configure({
+        output: txt => { collected += txt; outputEl.textContent = collected; },
+        read: x => {
+          if (!Sk.builtinFiles || !Sk.builtinFiles["files"][x]) throw "الملف غير موجود: " + x;
+          return Sk.builtinFiles["files"][x];
+        },
+        __future__: Sk.python3,
+        execLimit: 8000,
+        inputfun: promptTxt => promptTerminalInput(promptTxt || "", inputRowId, inputFieldId, submitBtnId, outputEl).then(v => { collected += (promptTxt || "") + v + "\n"; return v; }),
+        inputfunTakesPrompt: true
+      });
+      await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true));
+    } else {
+      await runOfflineMiniPython(
+        code,
+        txt => { collected += txt; outputEl.textContent = collected; },
+        pTxt => promptTerminalInput(pTxt, inputRowId, inputFieldId, submitBtnId, outputEl)
+      );
     }
 
-    $("feedback").style.display = "block";
-    $("quizScore").textContent = "النتيجة الحالية: " + quizScoreVal + " / 10";
-    $("quizProgress").style.width = ((quizIndex + 1) / quizQuestions.length * 100) + "%";
-
-    setTimeout(() => {
-        quizIndex++;
-        showQuizQuestion();
-    }, 1200);
+    const ms = Math.round(performance.now() - t0);
+    if (!collected) outputEl.textContent = "✓ تم التنفيذ بنجاح (لا توجد مخرجات مطبوعة).";
+    state.runs = (state.runs || 0) + 1;
+    saveState();
+    return { ok: true, out: collected, ms };
+  } catch (err) {
+    outputEl.classList.add("err");
+    const errMsg = String(err);
+    outputEl.textContent = (collected ? collected + "\n" : "") + "❌ خطأ برمجي:\n" + errMsg;
+    playTone("error");
+    return { ok: false, out: collected, err: errMsg };
+  }
 }
 
-// ==================== تشغيل البرنامج واسترجاع التقدم ====================
-
-loadProgress();
-applyTheme();
-updateProgressUI();
-
-if(userProgress.lastLesson >= lessons.length - 1){
-    showQuiz();
-}else{
-    showLesson(userProgress.lastLesson);
+async function executeStudioCode() {
+  const code = $("ideCode").value;
+  const res = await runPythonUniversal(code, $("ideOutput"), "ideInputRow", "ideInputField", "ideInputSubmit");
+  $("execTimeLabel").textContent = res.ok ? `⚡ نُفذ في ${res.ms} مللي ثانية` : "⚠️ توقف بسبب خطأ";
+  if (res.ok && state.runs === 1) {
+    awardXP(20, "تشغيل أول كود في المختبر!");
+  }
 }
+
+async function verifyLessonChallenge(idx) {
+  const code = $("chCode").value;
+  const outEl = $("chOutput");
+  const banner = $("chGradeBanner");
+  banner.className = "grade-banner";
+
+  const res = await runPythonUniversal(code, outEl, null, null, null);
+  if (!res.ok) {
+    banner.className = "grade-banner fail";
+    banner.textContent = "❌ يوجد خطأ في الكود، راجع رسالة الخطأ بالأعلى وحاول مرة أخرى!";
+    return;
+  }
+
+  const passed = LESSONS[idx].challenge.check(res.out, code);
+  if (passed) {
+    playTone("success");
+    banner.className = "grade-banner pass";
+    if (!state.challenges.includes(idx)) {
+      state.challenges.push(idx);
+      awardXP(50, "حل التحدي البرمجي بنجاح!");
+      renderSidebar($("lessonSearch").value);
+    }
+    banner.textContent = "🎉 ممتاز يا بطل! إجابة صحيحة 100% وتم تسجيل نقاط التحدي في ملفك.";
+  } else {
+    playTone("error");
+    banner.className = "grade-banner fail";
+    banner.textContent = "⚠️ الكود اشتغل، لكن الناتج المطبوع لا يطابق المطلوب في السؤال بالضبط. راجع المطلوب وجرب تاني!";
+  }
+}
+
+// ==================== قوالب وحفظ أكواد المختبر ====================
+const IDE_TEMPLATES = {
+  hello: `name = input("ما اسمك يا بطل؟ ")\nbirth = int(input("في أي سنة وُلدت؟ "))\nage = 2026 - birth\nprint(f"أهلًا يا {name}! عمرك التقريبي {age} سنة 🚀")`,
+  calc: `a = float(input("أدخل الرقم الأول: "))\nb = float(input("أدخل الرقم الثاني: "))\nprint("الجمع =", a + b)\nprint("الطرح =", a - b)\nprint("الضرب =", a * b)\nif b != 0:\n    print("القسمة =", round(a / b, 2))`,
+  table: `n = 7\nprint(f"=== جدول ضرب {n} ===")\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")`,
+  oop: `class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\n    def deposit(self, amount):\n        self.balance += amount\n        print(f"تم إيداع {amount}، الرصيد الحالي: {self.balance}")\n\nacc = BankAccount("أحمد", 1000)\nacc.deposit(500)`
+};
+
+function loadIdeTemplate(key) {
+  if (!key || !IDE_TEMPLATES[key]) return;
+  $("ideCode").value = IDE_TEMPLATES[key];
+  updateLineNums("ideCode", "ideLineNums");
+  $("ideTemplateSelect").value = "";
+  toast("📂 تم تحميل المثال في المحرر");
+}
+
+function clearIde() {
+  $("ideCode").value = "";
+  $("ideOutput").textContent = "";
+  updateLineNums("ideCode", "ideLineNums");
+}
+
+function saveCurrentSnippet() {
+  const code = $("ideCode").value.trim();
+  if (!code) return toast("⚠️ المحرر فارغ!");
+  const title = "مشروع محفوظ #" + (state.snippets.length + 1);
+  state.snippets.unshift({ title, code, date: new Date().toLocaleDateString("ar-EG") });
+  if (state.snippets.length > 8) state.snippets.pop();
+  saveState();
+  renderSavedSnippets();
+  toast("💾 تم حفظ الكود في مشاريعك!");
+}
+
+function renderSavedSnippets() {
+  const box = $("savedSnippetsArea");
+  if (!state.snippets || !state.snippets.length) {
+    box.innerHTML = "";
+    return;
+  }
+  let html = `<h3 style="margin-bottom:10px;">📂 أكوادك المحفوظة محليًا</h3><div class="grid-cards">`;
+  state.snippets.forEach((sn, i) => {
+    html += `
+      <div class="ref-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${escapeHtml(sn.title)}</strong>
+          <small style="color:var(--text-muted);">${sn.date}</small>
+        </div>
+        <code>${escapeHtml(sn.code.slice(0, 75))}${sn.code.length > 75 ? "..." : ""}</code>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button class="mini-btn run" onclick="loadSnippet(${i})">فتح في المحرر</button>
+          <button class="mini-btn" onclick="deleteSnippet(${i})">حذف</button>
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+  box.innerHTML = html;
+}
+
+function loadSnippet(i) {
+  $("ideCode").value = state.snippets[i].code;
+  updateLineNums("ideCode", "ideLineNums");
+  window.scrollTo(0, 0);
+}
+
+function deleteSnippet(i) {
+  state.snippets.splice(i, 1);
+  saveState();
+  renderSavedSnippets();
+}
+
+// ==================== عرض المرجع السريع ====================
+function renderCheatSheet(q = "") {
+  const term = q.trim().toLowerCase();
+  const filtered = CHEATSHEET.filter(item =>
+    !term || item.name.toLowerCase().includes(term) || item.desc.toLowerCase().includes(term) || item.cat.includes(term)
+  );
+  $("cheatSheetGrid").innerHTML = filtered.map(item => {
+    const enc = encodeURIComponent(item.code);
+    return `
+      <div class="ref-card">
+        <div style="display:flex;justify-content:space-between;">
+          <strong style="color:var(--accent-2);direction:ltr;">${escapeHtml(item.name)}</strong>
+          <span class="track-pill">${item.cat}</span>
+        </div>
+        <p style="font-size:13.5px;margin:8px 0;color:var(--text-muted);">${item.desc}</p>
+        <code>${escapeHtml(item.code)}</code>
+        <button class="mini-btn run" style="width:100%;" onclick="sendToStudio(decodeURIComponent('${enc}'))">▶ تجربة فورية في المختبر</button>
+      </div>`;
+  }).join("");
+}
+
+// ==================== الاختبار الشامل ====================
+let examIdx = 0, examScore = 0;
+
+function initExamView() {
+  examIdx = 0;
+  examScore = 0;
+  $("examBestLabel").textContent = state.bestExam !== null
+    ? `🏆 أعلى درجة مسجلة: ${state.bestExam} / ${EXAM_BANK.length}`
+    : "🏆 أعلى درجة: لم يُختبر بعد";
+  renderExamQuestion();
+}
+
+function renderExamQuestion() {
+  const pct = Math.round((examIdx / EXAM_BANK.length) * 100);
+  $("examBar").style.width = pct + "%";
+
+  if (examIdx >= EXAM_BANK.length) {
+    $("examBar").style.width = "100%";
+    if (state.bestExam === null || examScore > state.bestExam) {
+      state.bestExam = examScore;
+      awardXP(examScore * 10, "تحقيق رقم قياسي في الاختبار الشامل!");
+    }
+    $("examBestLabel").textContent = `🏆 أعلى درجة مسجلة: ${state.bestExam} / ${EXAM_BANK.length}`;
+    $("examContainer").innerHTML = `
+      <div style="text-align:center;padding:24px 10px;">
+        <div style="font-size:54px;">🏆</div>
+        <h2 style="font-size:34px;margin:8px 0;">${examScore} / ${EXAM_BANK.length}</h2>
+        <p style="color:var(--gold);font-weight:700;">${examScore >= 13 ? "أداء أسطوري! أنت جاهز لسوق العمل والمشاريع القوية 🔥" : examScore >= 9 ? "مستوى جيد جدًا! واصل حل التحديات 💪" : "بداية طيبة! راجع الدروس وجرب الاختبار مرة أخرى 📚"}</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="initExamView()">🔄 إعادة الاختبار</button>
+          <button class="btn-sec" onclick="switchView('profile')">🎓 عرض شهادتي</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const item = EXAM_BANK[examIdx];
+  $("examContainer").innerHTML = `
+    <p style="color:var(--accent-2);font-weight:700;">السؤال ${examIdx + 1} من ${EXAM_BANK.length}</p>
+    <h3 style="margin:8px 0 14px;color:var(--text-main);">${escapeHtml(item.q)}</h3>
+    <div id="examOptsBox">
+      ${item.opts.map((op, i) => `<button class="q-opt" onclick="answerExam(${i})">${escapeHtml(op)}</button>`).join("")}
+    </div>
+    <div class="grade-banner" id="examExpBox"></div>
+    <button class="btn-primary" id="nextExamBtn" style="display:none;margin-top:14px;" onclick="examIdx++;renderExamQuestion();">السؤال التالي ←</button>
+  `;
+}
+
+function answerExam(chosen) {
+  const item = EXAM_BANK[examIdx];
+  const btns = document.querySelectorAll("#examOptsBox .q-opt");
+  btns.forEach(b => b.disabled = true);
+  btns[item.c].classList.add("correct");
+
+  const exp = $("examExpBox");
+  if (chosen === item.c) {
+    examScore++;
+    playTone("success");
+    exp.className = "grade-banner pass";
+    exp.textContent = "✅ إجابة صحيحة! " + item.exp;
+  } else {
+    btns[chosen].classList.add("wrong");
+    playTone("error");
+    exp.className = "grade-banner fail";
+    exp.textContent = "❌ إجابة غير صحيحة. " + item.exp;
+  }
+  $("nextExamBtn").style.display = "inline-block";
+}
+
+// ==================== الملف الشخصي والشهادة الاحترافية ====================
+function renderProfileView() {
+  $("studentNameInput").value = state.studentName || "";
+  const pct = Math.round((state.completed.length / LESSONS.length) * 100);
+
+  $("profileStatsGrid").innerHTML = `
+    <div class="ref-card"><strong>📚 الدروس المكتملة</strong><h2 style="margin:6px 0;">${state.completed.length} / ${LESSONS.length} (${pct}%)</h2></div>
+    <div class="ref-card"><strong>⭐ التحديات البرمجية</strong><h2 style="margin:6px 0;">${state.challenges.length} / ${LESSONS.length}</h2></div>
+    <div class="ref-card"><strong>⚡ نقاط الخبرة والرتبة</strong><h2 style="margin:6px 0;font-size:20px;">${state.xp} XP • ${getRankTitle(state.xp)}</h2></div>
+  `;
+
+  $("badgesGrid").innerHTML = BADGES.map(b => {
+    const ok = b.check(state);
+    return `
+      <div class="badge-item ${ok ? "unlocked" : ""}">
+        <div class="badge-icon">${b.icon}</div>
+        <strong>${b.title}</strong>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">${b.desc}</p>
+      </div>`;
+  }).join("");
+
+  drawCertificate();
+}
+
+function saveStudentName() {
+  state.studentName = $("studentNameInput").value.trim();
+  saveState();
+  refreshGlobalHeader();
+  drawCertificate();
+  playTone("success");
+  toast("✅ تم حفظ اسمك وتحديث الشهادة!");
+}
+
+function drawCertificate() {
+  const canvas = $("certCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  // خلفية ملكية داكنة متدرجة
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#090b20");
+  bg.addColorStop(0.5, "#141842");
+  bg.addColorStop(1, "#081b29");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // زخرفة دوائر خفيفة
+  ctx.strokeStyle = "rgba(157, 108, 255, 0.08)";
+  ctx.lineWidth = 2;
+  for (let r = 120; r < 520; r += 80) {
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // إطار ذهبي مزدوج
+  ctx.strokeStyle = "#f5c542";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(28, 28, W - 56, H - 56);
+  ctx.strokeStyle = "rgba(0, 245, 212, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(42, 42, W - 84, H - 84);
+
+  ctx.textAlign = "center";
+
+  // الشعار العلوي
+  ctx.fillStyle = "#00f5d4";
+  ctx.font = "bold 28px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText("🐍 PYMASTER STUDIO PRO ACADEMY", W / 2, 115);
+
+  ctx.fillStyle = "#f5c542";
+  ctx.font = "bold 46px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText("شهادة إنجاز وإتقان في لغة بايثون", W / 2, 185);
+
+  ctx.fillStyle = "#b8c0ec";
+  ctx.font = "24px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText("تشهد أكاديمية PyMaster بأن المتدرب المتميز:", W / 2, 255);
+
+  // اسم الطالب
+  const displayName = state.studentName || "اكتب اسمك بالأعلى ليظهر هنا";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 50px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(displayName, W / 2, 335);
+
+  // خط ذهبي تحت الاسم
+  ctx.strokeStyle = "#f5c542";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 260, 360); ctx.lineTo(W / 2 + 260, 360); ctx.stroke();
+
+  const pct = Math.round((state.completed.length / LESSONS.length) * 100);
+  const statusLine = pct === 100
+    ? "قد أتمّ بنجاح 100% من مسارات دورة البرمجة بلغة Python من الصفر للاحتراف"
+    : `حقق نسبة تقدم ${pct}% في مسارات لغة Python مع حل ${state.challenges.length} تحديًا برمجيًا تفاعليًا`;
+
+  ctx.fillStyle = "#d9e0ff";
+  ctx.font = "25px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(statusLine, W / 2, 425);
+
+  ctx.fillStyle = "#00f5d4";
+  ctx.font = "bold 26px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(`الرتبة البرمجية المحققة: ${getRankTitle(state.xp)}  |  نقاط الخبرة: ${state.xp} XP`, W / 2, 485);
+
+  // ختم ذهبي
+  ctx.beginPath();
+  ctx.arc(W / 2, 595, 52, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(245, 197, 66, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "#f5c542";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = "#f5c542";
+  ctx.font = "bold 20px 'Segoe UI', sans-serif";
+  ctx.fillText("CERTIFIED", W / 2, 592);
+  ctx.font = "15px 'Segoe UI', sans-serif";
+  ctx.fillText("PYTHON PRO", W / 2, 614);
+
+  // التاريخ ورقم التوثيق
+  const dateStr = new Date().toLocaleDateString("ar-EG");
+  const certId = "PM-" + (100000 + state.xp * 7 + state.completed.length * 31);
+  ctx.fillStyle = "#9aa2ce";
+  ctx.font = "19px Consolas, 'Segoe UI', sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(`تاريخ الإصدار: ${dateStr}`, W - 80, 685);
+  ctx.textAlign = "left";
+  ctx.fillText(`ID: ${certId}`, 80, 685);
+}
+
+function downloadCertificate() {
+  drawCertificate();
+  const canvas = $("certCanvas");
+  const link = document.createElement("a");
+  link.download = `PyMaster-Certificate-${state.studentName || "Pro"}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  toast("📥 جاري حفظ الشهادة كصورة PNG...");
+}
+
+// ==================== المزامنة والتصفير ====================
+function exportSyncCode() {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  $("syncCodeBox").value = code;
+  copyText(code);
+  toast("📤 تم نسخ كود تقدمك! الصقه في جهازك الآخر.");
+}
+
+function importSyncCode() {
+  const raw = $("syncCodeBox").value.trim();
+  if (!raw) return toast("⚠️ الصق كود المزامنة أولًا!");
+  try {
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (!Array.isArray(parsed.completed)) throw new Error("Invalid");
+    Object.assign(state, parsed);
+    saveState();
+    refreshGlobalHeader();
+    renderSidebar();
+    renderProfileView();
+    playTone("success");
+    toast("🎉 تم استيراد تقدمك وملاحظاتك بنجاح!");
+  } catch (e) {
+    playTone("error");
+    toast("❌ كود المزامنة غير صالح!");
+  }
+}
+
+let resetTimer = null;
+function resetAllProgress() {
+  const btn = $("resetAllBtn");
+  if (btn.dataset.sure !== "1") {
+    btn.dataset.sure = "1";
+    btn.textContent = "⚠️ اضغط مرة ثانية لتأكيد الحذف النهائي";
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.dataset.sure = "0";
+      btn.textContent = "🗑️ تصفير الحساب";
+    }, 3500);
+    return;
+  }
+  localStorage.removeItem(STORAGE_V3);
+  localStorage.removeItem(OLD_STORAGE_V1);
+  location.reload();
+}
+
+// ==================== تشغيل المنصة عند الفتح ====================
+loadState();
+refreshGlobalHeader();
+renderSidebar();
+openLesson(Math.min(state.lastLesson || 0, LESSONS.length - 1));
+setTimeout(updateEngineBadge, 1200);
 </script>
-
 </body>
 </html>
