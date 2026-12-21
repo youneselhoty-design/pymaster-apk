@@ -8,4 +8,2575 @@
 </head>
 <body>
 </body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyMaster | تعلم بايثون</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#080818;
+    color:#e2e2f0;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+    line-height:1.8;
+}
+
+/* الشريط العلوي */
+
+header{
+    background:linear-gradient(135deg,#13132b,#1e1e4a);
+    padding:18px 24px;
+    border-bottom:2px solid #2e2e6e;
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    color:#b794ff;
+    cursor:pointer;
+}
+
+.logo span{
+    color:#00f5d4;
+}
+
+.header-btns{
+    display:flex;
+    gap:10px;
+}
+
+.header-btns button{
+    background:#27275e;
+    color:white;
+    border:1px solid #4444a0;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+    transition:.2s;
+    font-family:inherit;
+}
+
+.header-btns button:hover{
+    background:#4444b0;
+    transform:translateY(-2px);
+}
+
+/* التخطيط الرئيسي */
+
+.layout{
+    display:flex;
+    min-height:calc(100vh - 70px);
+}
+
+/* القائمة الجانبية */
+
+.sidebar{
+    width:290px;
+    background:#0e0e28;
+    border-left:1px solid #22225a;
+    overflow-y:auto;
+    flex-shrink:0;
+    height:calc(100vh - 70px);
+    position:sticky;
+    top:70px;
+    direction:rtl;
+}
+
+.sidebar::-webkit-scrollbar{
+    width:5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+    background:#33337a;
+    border-radius:10px;
+}
+
+.sidebar h3{
+    padding:18px 16px 8px;
+    color:#7777bb;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+.lesson-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 16px;
+    cursor:pointer;
+    border-right:3px solid transparent;
+    transition:.2s;
+    color:#aab0d0;
+    font-size:14px;
+}
+
+.lesson-item:hover{
+    background:#191940;
+    color:white;
+    border-right-color:#5555cc;
+}
+
+.lesson-item.active{
+    background:#1a1a4a;
+    color:#b794ff;
+    border-right-color:#b794ff;
+    font-weight:bold;
+}
+
+.lesson-item .num{
+    background:#2a2a5e;
+    width:30px;
+    height:30px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    flex-shrink:0;
+}
+
+.lesson-item.active .num{
+    background:#b794ff;
+    color:#080818;
+}
+
+/* المحتوى الرئيسي */
+
+.content{
+    flex:1;
+    padding:30px;
+    max-width:850px;
+}
+
+.content::-webkit-scrollbar{
+    width:5px;
+}
+
+.content::-webkit-scrollbar-thumb{
+    background:#33337a;
+    border-radius:10px;
+}
+
+/* البطاقات */
+
+.card{
+    background:#12123a;
+    border:1px solid #2a2a66;
+    border-radius:18px;
+    padding:28px;
+    margin-bottom:22px;
+}
+
+.card h2{
+    color:#b794ff;
+    margin-bottom:16px;
+    font-size:24px;
+}
+
+.card h3{
+    color:#00f5d4;
+    margin:18px 0 10px;
+    font-size:19px;
+}
+
+.card p{
+    color:#c8c8e0;
+    margin-bottom:12px;
+    font-size:16px;
+}
+
+.card ul{
+    padding-right:20px;
+    margin-bottom:14px;
+}
+
+.card li{
+    color:#b8b8d8;
+    margin-bottom:6px;
+    font-size:15px;
+}
+
+/* كود بايثون */
+
+pre{
+    background:#07071a;
+    border:1px solid #25256e;
+    border-radius:12px;
+    padding:20px;
+    margin:14px 0;
+    overflow-x:auto;
+    direction:ltr;
+    text-align:left;
+    font-size:16px;
+    line-height:2;
+    position:relative;
+}
+
+pre code{
+    font-family:'Courier New',monospace;
+    color:#65f5b5;
+}
+
+.code-label{
+    position:absolute;
+    top:10px;
+    right:12px;
+    background:#27275e;
+    color:#7777cc;
+    font-size:11px;
+    padding:3px 10px;
+    border-radius:6px;
+}
+
+/* ناتج الكود */
+
+.output{
+    background:#0a1a12;
+    border:1px solid #1a6a3e;
+    border-radius:12px;
+    padding:16px 20px;
+    margin:12px 0;
+    direction:ltr;
+    text-align:left;
+    font-family:'Courier New',monospace;
+    color:#65f5b5;
+    font-size:15px;
+}
+
+.output::before{
+    content:'▶ الناتج:';
+    display:block;
+    color:#34d399;
+    font-size:12px;
+    margin-bottom:8px;
+    direction:rtl;
+    text-align:right;
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+}
+
+/* نصائح */
+
+.tip{
+    background:#1a1a3a;
+    border-right:4px solid #ffd447;
+    border-radius:10px;
+    padding:16px;
+    margin:14px 0;
+    color:#ffd447;
+    font-size:15px;
+}
+
+.tip::before{
+    content:'💡 ';
+    font-size:18px;
+}
+
+/* تنبيهات */
+
+.warning{
+    background:#3a1a1a;
+    border-right:4px solid #ff6b6b;
+    border-radius:10px;
+    padding:16px;
+    margin:14px 0;
+    color:#ff8a8a;
+    font-size:15px;
+}
+
+.warning::before{
+    content:'⚠️ ';
+    font-size:18px;
+}
+
+/* جداول */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+}
+
+th{
+    background:#222260;
+    color:#b794ff;
+    padding:12px;
+    text-align:right;
+    font-size:14px;
+    border:1px solid #2a2a66;
+}
+
+td{
+    padding:11px 12px;
+    border:1px solid #222255;
+    font-size:14px;
+    color:#c8c8e0;
+}
+
+tr:hover td{
+    background:#16164a;
+}
+
+/* التمارين */
+
+.exercise{
+    background:#1a1040;
+    border:2px solid #5555cc;
+    border-radius:16px;
+    padding:22px;
+    margin:18px 0;
+}
+
+.exercise h4{
+    color:#7777ff;
+    margin-bottom:12px;
+    font-size:18px;
+}
+
+.exercise p{
+    color:#c8c8e0;
+    margin-bottom:10px;
+}
+
+.exercise .solution{
+    background:#07071a;
+    border:1px solid #25256e;
+    border-radius:10px;
+    padding:18px;
+    margin-top:12px;
+    display:none;
+    direction:ltr;
+    text-align:left;
+    font-family:'Courier New',monospace;
+    color:#65f5b5;
+    font-size:15px;
+    line-height:2;
+}
+
+.btn-show{
+    background:#3333aa;
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+    margin-top:10px;
+    transition:.2s;
+    font-family:inherit;
+}
+
+.btn-show:hover{
+    background:#5555dd;
+}
+
+/* أزرار التنقل */
+
+.nav-btns{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+}
+
+.nav-btns button{
+    flex:1;
+    padding:15px;
+    border:2px solid #4444aa;
+    background:#1a1a4a;
+    color:white;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:.2s;
+    font-family:inherit;
+}
+
+.nav-btns button:hover{
+    background:#4444bb;
+    transform:translateY(-2px);
+}
+
+/*プログレス */
+
+.progress-bar{
+    background:#1a1a4a;
+    height:8px;
+    border-radius:10px;
+    margin:12px 0;
+    overflow:hidden;
+}
+
+.progress-fill{
+    background:linear-gradient(90deg,#7544ed,#00f5d4);
+    height:100%;
+    border-radius:10px;
+    transition:.5s;
+}
+
+/* الاختبار */
+
+.quiz-option{
+    background:#1a1a4a;
+    border:2px solid #333388;
+    color:white;
+    padding:14px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    margin:8px 0;
+    transition:.2s;
+    font-size:16px;
+    display:block;
+    width:100%;
+    text-align:right;
+    font-family:inherit;
+}
+
+.quiz-option:hover{
+    border-color:#b794ff;
+    background:#22226a;
+}
+
+.quiz-option.correct{
+    background:#0d4a2e;
+    border-color:#34d399;
+    color:#34d399;
+}
+
+.quiz-option.wrong{
+    background:#4a1d2e;
+    border-color:#fb7185;
+    color:#fb7185;
+}
+
+.quiz-feedback{
+    padding:14px;
+    margin-top:12px;
+    border-radius:10px;
+    font-size:16px;
+    display:none;
+}
+
+/* القائمة المنسدلة للموبايل */
+
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* الوضع الفاتح */
+
+body.light{
+    background:#f0f0f8;
+    color:#222244;
+}
+
+body.light header{
+    background:linear-gradient(135deg,#e8e8ff,#ddd0ff);
+    border-bottom-color:#c0c0e0;
+}
+
+body.light .logo{
+    color:#5533bb;
+}
+
+body.light .logo span{
+    color:#00886a;
+}
+
+body.light .sidebar{
+    background:#e8e8f8;
+    border-left-color:#c8c8e0;
+}
+
+body.light .lesson-item{
+    color:#444466;
+}
+
+body.light .lesson-item:hover{
+    background:#ddd0f8;
+    color:#222244;
+}
+
+body.light .lesson-item.active{
+    background:#d0d0f8;
+    color:#5533bb;
+}
+
+body.light .card{
+    background:white;
+    border-color:#c8c8e0;
+}
+
+body.light .card h2{
+    color:#5533bb;
+}
+
+body.light .card h3{
+    color:#00886a;
+}
+
+body.light .card p{
+    color:#333355;
+}
+
+body.light pre{
+    background:#1a1a2e;
+    border-color:#333366;
+}
+
+body.light th{
+    background:#d0d0f0;
+    color:#333388;
+}
+
+body.light td{
+    color:#333355;
+    border-color:#c0c0e0;
+}
+
+body.light .tip{
+    background:#fff8e0;
+    color:#8a6a00;
+}
+
+body.light .warning{
+    background:#ffe8e8;
+    color:#aa3333;
+}
+
+body.light .exercise{
+    background:#e8e0ff;
+    border-color:#8888cc;
+}
+
+body.light .exercise h4{
+    color:#5533bb;
+}
+
+body.light .output{
+    background:#0a2010;
+}
+
+body.light .nav-btns button{
+    background:#ddd0f8;
+    color:#333366;
+    border-color:#aaa0d0;
+}
+
+body.light .nav-btns button:hover{
+    background:#c8b8f8;
+}
+
+/* الموبايل */
+
+@media(max-width:850px){
+    .sidebar{
+        position:fixed;
+        right:-300px;
+        top:60px;
+        height:calc(100vh - 60px);
+        z-index:90;
+        transition:.3s;
+    }
+
+    .sidebar.open{
+        right:0;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .content{
+        padding:16px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    pre{
+        padding:14px;
+        font-size:13px;
+    }
+
+    .header-btns button{
+        padding:8px 12px;
+        font-size:12px;
+    }
+}
+
+/* تأثيرات إضافية */
+
+.glow{
+    animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 5px #b794ff;}
+    to{text-shadow:0 0 20px #b794ff,0 0 30px #7544ed;}
+}
+
+.tag{
+    display:inline-block;
+    background:#27275e;
+    color:#b794ff;
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:13px;
+    margin:3px;
+}
+
+.tag.easy{
+    background:#0d3a2a;
+    color:#34d399;
+}
+
+.tag.medium{
+    background:#3a3a0d;
+    color:#fbbf24;
+}
+
+.tag.hard{
+    background:#3a1a1a;
+    color:#fb7185;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <div class="logo" onclick="showLesson(0)">🐍 Py<span>Master</span></div>
+    <div class="header-btns">
+        <button onclick="toggleTheme()">🌙</button>
+        <button onclick="showQuiz()">📝 اختبار</button>
+    </div>
+</header>
+
+<div class="layout">
+
+    <div class="sidebar" id="sidebar">
+
+        <h3>📚 الدروس</h3>
+
+        <div class="lesson-item active" onclick="showLesson(0)">
+            <div class="num">1</div>
+            <div>مقدمة عن بايثون</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(1)">
+            <div class="num">2</div>
+            <div>الطباعة print</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(2)">
+            <div class="num">3</div>
+            <div>المتغيرات</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(3)">
+            <div class="num">4</div>
+            <div>أنواع البيانات</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(4)">
+            <div class="num">5</div>
+            <div>العمليات الحسابية</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(5)">
+            <div class="num">6</div>
+            <div>إدخال البيانات</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(6)">
+            <div class="num">7</div>
+            <div>النصوص Strings</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(7)">
+            <div class="num">8</div>
+            <div>الشروط</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(8)">
+            <div class="num">9</div>
+            <div>الحلقات التكرارية</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(9)">
+            <div class="num">10</div>
+            <div>القوائم Lists</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(10)">
+            <div class="num">11</div>
+            <div>القواميس Dictionaries</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(11)">
+            <div class="num">12</div>
+            <div>الدوال Functions</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(12)">
+            <div class="num">13</div>
+            <div>الملفات</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(13)">
+            <div class="num">14</div>
+            <div>معالجة الأخطاء</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(14)">
+            <div class="num">15</div>
+            <div>OOP البرمجة الكائنية</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(15)">
+            <div class="num">16</div>
+            <div>المكتبات</div>
+        </div>
+
+        <div class="lesson-item" onclick="showLesson(16)">
+            <div class="num">17</div>
+            <div>مشاريع عملية</div>
+        </div>
+
+        <div class="lesson-item" onclick="showQuiz()">
+            <div class="num">📝</div>
+            <div>الاختبار النهائي</div>
+        </div>
+
+    </div>
+
+    <div class="content" id="content"></div>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+// ==================== الوضع الفاتح ====================
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+function toggleMenu(){
+    $("sidebar").classList.toggle("open");
+}
+
+// ==================== الدروس ====================
+
+const lessons = [
+
+// الدرس 1: مقدمة
+`
+<div class="card">
+<h2>🐍 مقدمة عن بايثون</h2>
+<p>بايثون هي واحدة من أسهل وأقوى لغات البرمجة في العالم. اتعملت سنة 1991 على يد <strong>Guido van Rossum</strong>.</p>
+
+<h3>ليه تتعلم بايثون؟</h3>
+<ul>
+<li>🟢 سهلة التعلم والمفهمة</li>
+<li>🟢 بتمشي على أي نظام تشغيل</li>
+<li>🟢 بتستخدم في الذكاء الاصطناعي</li>
+<li>🟢 بتستخدم في تطوير المواقع</li>
+<li>🟢 بتستخدم في تحليل البيانات</li>
+<li>🟢 بتستخدم في صناعة الألعاب</li>
+<li>🟢 بتستخدم في أتمتة المهام</li>
+<li>🟢 سوق عمل كبير</li>
+</ul>
+
+<h3>إيه اللي نقدر نعمله ببايثون؟</h3>
+<table>
+<tr><th>المجال</th><th>مثال</th></tr>
+<tr><td>المواقع</td><td>Instagram و YouTube معمولين ببايثون</td></tr>
+<tr><td>الذكاء الاصطناعي</td><td>ChatGPT و Siri</td></tr>
+<tr><td>الألعاب</td><td>Fifth Edition و Civilization IV</td></tr>
+<tr><td>البروتوكولات</td><td>Google و NASA</td></tr>
+<tr><td>التطبيقات</td><td>Dropbox و Spotify</td></tr>
+</table>
+
+<h3>الخطوات دي لازم تتعلمها بالترتيب</h3>
+<p>1. الطباعة → 2. المتغيرات → 3. البيانات → 4. الحساب → 5. النصوص → 6. الشروط → 7. التكرار → 8. القوائم → 9. الدوال → 10. OOP</p>
+
+<div class="tip">
+جاهز تبدأ؟ انقل للدرس الجاي وتعالى نكتب أول كود بايثون ليك!
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(0)">الدرس السابق</button>
+<button onclick="showLesson(1)">الدرس التالي ←</button>
+</div>
+`,
+
+// الدرس 2: print
+`
+<div class="card">
+<h2>🖨️ الدالة print</h2>
+<p>الدالة <strong>print</strong> هي أبسط وأول حاجة في بايثون. بتستخدم لطباعة أي حاجة على الشاشة.</p>
+
+<h3>طباعة نص</h3>
+<pre><code>print("مرحبًا بعالم بايثون")</code><span class="code-label">Python</span></pre>
+<div class="output">مرحبًا بعالم بايثون</div>
+
+<h3>طباعة أرقام</h3>
+<pre><code>print(42)
+print(3.14)</code></pre>
+<div class="output">42
+3.14</div>
+
+<h3>طباعة أكتر من حاجة</h3>
+<pre><code>print("اسمي", "أحمد", "وأنا", 20, "سنة")</code></pre>
+<div class="output">اسمي أحمد وأنا 20 سنة</div>
+
+<h3>طباعة أكتر من سطر</h3>
+<pre><code>print("سطر أول")
+print("سطر تاني")
+print("سطر تالت")</code></pre>
+<div class="output">سطر أول
+سطر تاني
+سطر تالت</div>
+
+<h3>طباعة سطر واحد مع سطور متعددة</h3>
+<pre><code>print("""سطر أول
+سطر تاني
+سطر تالت""")</code></pre>
+<div class="output">سطر أول
+سطر تاني
+سطر تالت</div>
+
+<h3>طباعة رموز خاصة</h3>
+<pre><code>print("hello\\nworld")   # سطر جديد
+print("hello\\tworld")   # مسافة كبيرة
+print("hello\\\\world")  # \\</code></pre>
+<div class="output">hello
+world
+hello	world
+hello\\world</div>
+
+<div class="tip">
+في بايثون مش محتاج فاصلة منقوطة ; في آخر السطر زي لغات تانية.
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 1</h4>
+<p>اطبع الاسم والسن والبلد في 3 سطور مختلفة.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+print("الاسم: أحمد")
+print("السن: 25")
+print("البلد: مصر")
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 2</h4>
+<p>اطبع شكل المثلث التالي:</p>
+<pre><code>   *
+  ***
+ *****</code></pre>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+print("   *")
+print("  ***")
+print(" *****")
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(0)">← السابق</button>
+<button onclick="showLesson(2)">التالي ←</button>
+</div>
+`,
+
+// الدرس 3: المتغيرات
+`
+<div class="card">
+<h2>📦 المتغيرات Variables</h2>
+<p>المتغير هو مكان في الذاكرة بنخزن فيه قيمة نقدر نستخدمها بعدين.</p>
+
+<h3>إزاي نعمل متغير</h3>
+<pre><code>name = "أحمد"
+age = 25
+height = 1.75
+is_student = True
+
+print(name)
+print(age)
+print(height)
+print(is_student)</code><span class="code-label">Python</span></pre>
+<div class="output">أحمد
+25
+1.75
+True</div>
+
+<h3>قواعد المتغيرات</h3>
+<table>
+<tr><th>القاعدة</th><th>مثال</th><th>صح / غلط</th></tr>
+<tr><td>يمكن أن يبدأ بحرف</td><td>name</td><td>✅ صح</td></tr>
+<tr><td>يمكن أن يبدأ بـ _</td><td>_name</td><td>✅ صح</td></tr>
+<tr><td>لا يمكن أن يبدأ برقم</td><td>2name</td><td>❌ غلط</td></tr>
+<tr><td>لا يمكن أن يحتوي على مسافة</td><td>my name</td><td>❌ غلط</td></tr>
+<tr><td>يمكن أن يحتوي على _</td><td>my_name</td><td>✅ صح</td></tr>
+<tr><td>حساس لحالة الأحرف</td><td>Name ≠ name</td><td>✅ صح</td></tr>
+</table>
+
+<h3>تغيير قيمة المتغير</h3>
+<pre><code>score = 100
+print(score)    # 100
+
+score = 200
+print(score)    # 200</code></pre>
+<div class="output">100
+200</div>
+
+<h3>متغيرات متعددة في سطر واحد</h3>
+<pre><code>x, y, z = 10, 20, 30
+print(x, y, z)</code></pre>
+<div class="output">10 20 30</div>
+
+<h3>نفس القيمة لعدة متغيرات</h3>
+<pre><code>a = b = c = 50
+print(a, b, c)</code></pre>
+<div class="output">50 50 50</div>
+
+<div class="tip">
+استخدم أسماء واضحة للمتغيرات زي name و age بدل أبجديات زي x و y.
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>عمل متغيرات لاسمك وعمرك ومدينتك، وبعدين اطبعهم كلهم في سطر واحد.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+name = "أحمد"
+age = 25
+city = "القاهرة"
+print(name, age, city)
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(1)">← السابق</button>
+<button onclick="showLesson(3)">التالي ←</button>
+</div>
+`,
+
+// الدرس 4: أنواع البيانات
+`
+<div class="card">
+<h2>📊 أنواع البيانات Data Types</h2>
+
+<h3>الأنواع الأساسية</h3>
+<table>
+<tr><th>النوع</th><th>الوصف</th><th>مثال</th></tr>
+<tr><td>int</td><td>أعداد صحيحة</td><td>age = 25</td></tr>
+<tr><td>float</td><td>أعداد عشرية</td><td>price = 19.99</td></tr>
+<tr><td>str</td><td>نصوص</td><td>name = "أحمد"</td></tr>
+<tr><td>bool</td><td>قيم منطقية</td><td>isTrue = True</td></tr>
+<tr><td>list</td><td>قائمة</td><td>colors = ["أحمر", "أزرق"]</td></tr>
+<tr><td>dict</td><td>قاموس</td><td>person = {"name": "أحمد"}</td></tr>
+<tr><td>tuple</td><td>ثابت</td><td>point = (3, 5)</td></tr>
+<tr><td>set</td><td>مجموعة</td><td>nums = {1, 2, 3}</td></tr>
+<tr><td>NoneType</td><td>بدون قيمة</td><td>data = None</td></tr>
+</table>
+
+<h3>معرفة نوع البيانات</h3>
+<pre><code>x = 42
+y = 3.14
+z = "hello"
+b = True
+
+print(type(x))   # class 'int'
+print(type(y))   # class 'float'
+print(type(z))   # class 'str'
+print(type(b))   # class 'bool'</code><span class="code-label">Python</span></pre>
+<div class="output">&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;</div>
+
+<h3>تحويل بين الأنواع</h3>
+<pre><code># تحويل رقم لنص
+num = 42
+text = str(num)        # "42"
+
+# تحويل نص لرقم
+text = "100"
+num = int(text)        # 100
+
+# تحويل لرقم عشري
+price = float("19.99")  # 19.99
+
+# تحويل لقيمة منطقية
+flag = bool(1)          # True
+empty = bool("")        # False</code></pre>
+
+<h3>تجربة تحويل</h3>
+<pre><code>print(int("10") + 20)       # 30
+print(str(100) + "200")     # 100200
+print(float("3.5") * 2)     # 7.0</code></pre>
+<div class="output">30
+100200
+7.0</div>
+
+<div class="warning">
+انتبه! لو جربت int("hello") هتطلع خطأ لأن "hello" مش رقم.
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعرف نوع البيانات لكل قيمة دي: 10، 3.14، "بايثون"، True، [1,2,3]</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+print(type(10))        # int
+print(type(3.14))      # float
+print(type("بايثون"))   # str
+print(type(True))      # bool
+print(type([1,2,3]))   # list
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(2)">← السابق</button>
+<button onclick="showLesson(4)">التالي ←</button>
+</div>
+`,
+
+// الدرس 5: العمليات الحسابية
+`
+<div class="card">
+<h2>🔢 العمليات الحسابية Arithmetic</h2>
+
+<h3>العمليات الأساسية</h3>
+<pre><code>a = 15
+b = 4
+
+print(a + b)    # 19
+print(a - b)    # 11
+print(a * b)    # 60
+print(a / b)    # 3.75
+print(a // b)   # 3
+print(a % b)    # 3
+print(a ** b)   # 50625</code><span class="code-label">Python</span></pre>
+<div class="output">19
+11
+60
+3.75
+3
+3
+50625</div>
+
+<h3>شرح العمليات</h3>
+<table>
+<tr><th>الرمز</th><th>العملية</th><th>مثال</th><th>النتيجة</th></tr>
+<tr><td>+</td><td>جمع</td><td>15 + 4</td><td>19</td></tr>
+<tr><td>-</td><td>طرح</td><td>15 - 4</td><td>11</td></tr>
+<tr><td>*</td><td>ضرب</td><td>15 * 4</td><td>60</td></tr>
+<tr><td>/</td><td>قسمة عادية</td><td>15 / 4</td><td>3.75</td></tr>
+<tr><td>//</td><td>قسمة صحيحة</td><td>15 // 4</td><td>3</td></tr>
+<tr><td>%</td><td>باقي القسمة</td><td>15 % 4</td><td>3</td></tr>
+<tr><td>**</td><td>أس</td><td>15 ** 4</td><td>50625</td></tr>
+</table>
+
+<h3>العمليات المركبة</h3>
+<pre><code>x = 10
+
+x += 5     # x = x + 5 → 15
+print(x)
+
+x -= 3     # x = x - 3 → 12
+print(x)
+
+x *= 2     # x = x * 2 → 24
+print(x)
+
+x /= 4     # x = x / 4 → 6.0
+print(x)</code></pre>
+<div class="output">15
+12
+24
+6.0</div>
+
+<h3>أولوية العمليات</h3>
+<pre><code>print(2 + 3 * 4)        # 14
+print((2 + 3) * 4)      # 20
+print(10 / 2 * 3)       # 15.0
+print(2 ** 3 ** 2)      # 512</code></pre>
+<div class="output">14
+20
+15.0
+512</div>
+
+<h3>دالات رياضية مهمة</h3>
+<pre><code>print(abs(-10))          # 10
+print(round(3.7))        # 4
+print(max(10, 20, 30))   # 30
+print(min(10, 20, 30))   # 10
+print(pow(2, 10))        # 1024</code></pre>
+<div class="output">10
+4
+30
+10
+1024</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 1</h4>
+<p>احسب مساحة مستطيل طوله 12 وعرضه 8.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+length = 12
+width = 8
+area = length * width
+print("المساحة =", area)
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 2</h4>
+<p>إيه باقي القسمة لو قسمنا 17 على 5؟</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+print(17 % 5)  # 2
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(3)">← السابق</button>
+<button onclick="showLesson(5)">التالي ←</button>
+</div>
+`,
+
+// الدرس 6: input
+`
+<div class="card">
+<h2>⌨️ إدخال البيانات input</h2>
+<p>الدالة <strong>input</strong> بتسمح للمستخدم إنه يكتب بيانات من الكيبورد.</p>
+
+<h3>إدخال نص</h3>
+<pre><code>name = input("ما اسمك؟ ")
+print("مرحبًا", name)</code><span class="code-label">Python</span></pre>
+<div class="output">ما اسمك؟ أحمد
+مرحبًا أحمد</div>
+
+<h3>إدخال رقم</h3>
+<pre><code>age = int(input("كم عمرك؟ "))
+print("عمرك", age, "سنة")</code></pre>
+<div class="output">كم عمرك؟ 25
+عمرك 25 سنة</div>
+
+<div class="warning">
+input بتديك نص دائمًا، فلازم تحوّله لرقم بـ int() أو float() لو هتستخدمه في حساب.
+</div>
+
+<h3>إدخال رقم عشري</h3>
+<pre><code>price = float(input("ما السعر؟ "))
+print("السعر =", price, "جنيه")</code></pre>
+<div class="output">ما السعر؟ 19.99
+السعر = 19.99 جنيه</div>
+
+<h3>مثال عملي: آلة حاسبة بسيطة</h3>
+<pre><code>num1 = float(input("أدخل الرقم الأول: "))
+num2 = float(input("أدخل الرقم الثاني: "))
+
+print("الجمع:", num1 + num2)
+print("الطرح:", num1 - num2)
+print("الضرب:", num1 * num2)
+print("القسمة:", num1 / num2)</code></pre>
+<div class="output">أدخل الرقم الأول: 10
+أدخل الرقم الثاني: 3
+الجمع: 13.0
+الطرح: 7.0
+الضرب: 30.0
+القسمة: 3.3333333333333335</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اسأل المستخدم عن اسمه وعمره وطوله، وبعدين اعرض المعلومة في رسالة واحدة.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+name = input("اسمك؟ ")
+age = int(input("عمرك؟ "))
+height = float(input("طولك؟ "))
+
+print("اسمك", name, "وعمرك", age, "وطولك", height)
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(4)">← السابق</button>
+<button onclick="showLesson(6)">التالي ←</button>
+</div>
+`,
+
+// الدرس 7: Strings
+`
+<div class="card">
+<h2>📝 النصوص Strings</h2>
+
+<h3>عمل نص</h3>
+<pre><code>s1 = "hello"
+s2 = 'hello'
+s3 = """hello
+world"""
+
+print(s1)
+print(s2)
+print(s3)</code><span class="code-label">Python</span></pre>
+<div class="output">hello
+hello
+hello
+world</div>
+
+<h3>عمليات على النصوص</h3>
+<pre><code>text = "Python Programming"
+
+print(len(text))        # 19
+print(text.upper())     # PYTHON PROGRAMMING
+print(text.lower())     # python programming
+print(text.title())     # Python Programming
+print(text.replace("Python", "Java"))  # Java Programming
+print(text.split())     # ['Python', 'Programming']
+print(text.find("gram"))  # 10</code></pre>
+
+<h3>الوصول لحروف النص</h3>
+<pre><code>text = "hello"
+
+print(text[0])    # h
+print(text[1])    # e
+print(text[-1])   # o
+print(text[0:3])  # hel
+print(text[2:])   # llo
+print(text[:3])   # hel</code></pre>
+<div class="output">h
+e
+o
+hel
+llo
+hel</div>
+
+<h3>تنسيق النص (f-strings)</h3>
+<pre><code>name = "أحمد"
+age = 25
+
+print(f"اسمي {name} وعمري {age} سنة")
+print(f"سنة الجاية هبقى {age + 1}")</code></pre>
+<div class="output">اسمي أحمد وعمري 25 سنة
+سنة الجاية هبقى 26</div>
+
+<h3>دالات نصية مهمة</h3>
+<table>
+<tr><th>الدالة</th><th>الوظيفة</th></tr>
+<tr><td>len()</td><td>طول النص</td></tr>
+<tr><td>upper()</td><td>حروف كبيرة</td></tr>
+<tr><td>lower()</td><td>حروف صغيرة</td></tr>
+<tr><td>strip()</td><td>إزالة المسافات</td></tr>
+<tr><td>replace()</td><td>استبدال</td></tr>
+<tr><td>split()</td><td>تقسيم</td></tr>
+<tr><td>join()</td><td>دمج</td></tr>
+<tr><td>startswith()</td><td>يبدأ بـ</td></tr>
+<tr><td>endswith()</td><td>ينتهي بـ</td></tr>
+<tr><td>count()</td><td>عدد التكرارات</td></tr>
+</table>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اسأل المستخدم عن جملة، وبعدين اطبعها بحروف كبيرة، واعرف طولها، وعددهم الأحرف a.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+sentence = input("اكتب جملة: ")
+print(sentence.upper())
+print("الطول:", len(sentence))
+print("عدد a:", sentence.lower().count("a"))
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(5)">← السابق</button>
+<button onclick="showLesson(7)">التالي ←</button>
+</div>
+`,
+
+// الدرس 8: الشروط
+`
+<div class="card">
+<h2>🔀 الشروط if elif else</h2>
+
+<h3>الشكل الأساسي</h3>
+<pre><code>age = 18
+
+if age >= 18:
+    print("أنت بالغ")
+else:
+    print("أنت قاصر")</code><span class="code-label">Python</span></pre>
+<div class="output">أنت بالغ</div>
+
+<h3>أكتر من شرط</h3>
+<pre><code>score = 85
+
+if score >= 90:
+    print("ممتاز")
+elif score >= 80:
+    print("جيد جدًا")
+elif score >= 70:
+    print("جيد")
+elif score >= 60:
+    print("مقبول")
+else:
+    print("راسب")</code></pre>
+<div class="output">جيد جدًا</div>
+
+<h3>العمليات المنطقية</h3>
+<pre><code>age = 25
+has_license = True
+
+if age >= 18 and has_license:
+    print("تقدر تسوق")
+
+if age >= 18 or has_license:
+    print("في أمل")
+
+if not has_license:
+    print("مفيش رخصة")</code></pre>
+<div class="output">تقدر تسوق
+في أمل</div>
+
+<h3>الشروط المتداخلة</h3>
+<pre><code>num = 15
+
+if num > 0:
+    if num % 2 == 0:
+        print("موجب وزوجي")
+    else:
+        print("موجب وفردي")
+else:
+    print("صفر أو سالب")</code></pre>
+<div class="output">موجب وفردي</div>
+
+<h3>المقارنات</h3>
+<table>
+<tr><th>الرمز</th><th>المعنى</th></tr>
+<tr><td>==</td><td>يساوي</td></tr>
+<tr><td>!=</td><td>لا يساوي</td></tr>
+<tr><td>&gt;</td><td>أكبر من</td></tr>
+<tr><td>&lt;</td><td>أصغر من</td></tr>
+<tr><td>&gt;=</td><td>أكبر من أو يساوي</td></tr>
+<tr><td>&lt;=</td><td>أصغر من أو يساوي</td></tr>
+<tr><td>and</td><td>و</td></tr>
+<tr><td>or</td><td>أو</td></tr>
+<tr><td>not</td><td>ليس</td></tr>
+<tr><td>in</td><td>موجود في</td></tr>
+</table>
+
+<h3>العبارة المختصرة</h3>
+<pre><code>age = 20
+status = "بالغ" if age >= 18 else "قاصر"
+print(status)</code></pre>
+<div class="output">بالغ</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 1</h4>
+<p>اسأل المستخدم عن درجته واعرض التقدير.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+score = float(input("الدرجة: "))
+
+if score >= 90:
+    print("ممتاز")
+elif score >= 80:
+    print("جيد جدًا")
+elif score >= 70:
+    print("جيد")
+elif score >= 50:
+    print("مقبول")
+else:
+    print("راسب")
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 2</h4>
+<p>اعرف هل الرقم زوجي أم فردي.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+num = int(input("أدخل رقم: "))
+
+if num % 2 == 0:
+    print("زوجي")
+else:
+    print("فردي")
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(6)">← السابق</button>
+<button onclick="showLesson(8)">التالي ←</button>
+</div>
+`,
+
+// الدرس 9: الحلقات
+`
+<div class="card">
+<h2>🔄 الحلقات التكرارية Loops</h2>
+
+<h3>حلقة for</h3>
+<pre><code>for i in range(5):
+    print(i)</code><span class="code-label">Python</span></pre>
+<div class="output">0
+1
+2
+3
+4</div>
+
+<h3>range بأشكال مختلفة</h3>
+<pre><code>for i in range(3, 8):       # من 3 لحد 7
+    print(i, end=" ")
+
+print()
+
+for i in range(0, 11, 2):   # من 0 لـ 10 بخطوات 2
+    print(i, end=" ")</code></pre>
+<div class="output">3 4 5 6 7
+0 2 4 6 8 10</div>
+
+<h3>حلقة while</h3>
+<pre><code>count = 0
+
+while count < 5:
+    print(count)
+    count += 1</code></pre>
+<div class="output">0
+1
+2
+3
+4</div>
+
+<h3>التحكم في الحلقات</h3>
+<pre><code># break - إيقاف الحلقة
+for i in range(10):
+    if i == 5:
+        break
+    print(i, end=" ")
+
+print()
+
+# continue - تخطي التكرار
+for i in range(10):
+    if i % 2 == 0:
+        continue
+    print(i, end=" ")</code></pre>
+<div class="output">0 1 2 3 4
+1 3 5 7 9</div>
+
+<h3>حلقة for مع القوائم</h3>
+<pre><code>colors = ["أحمر", "أزرق", "أخضر"]
+
+for color in colors:
+    print(color)
+
+# مع enumerate
+for index, color in enumerate(colors):
+    print(index, color)</code></pre>
+<div class="output">أحمر
+أزرق
+أخضر
+0 أحمر
+1 أزرق
+2 أخضر</div>
+
+<h3>حلقة for مع النصوص</h3>
+<pre><code>for letter in "Python":
+    print(letter, end=" ")</code></pre>
+<div class="output">P y t h o n</div>
+
+<h3>حلقات متداخلة</h3>
+<pre><code>for i in range(1, 4):
+    for j in range(1, 4):
+        print(f"{i}x{j}={i*j}", end="  ")
+    print()</code></pre>
+<div class="output">1x1=1  1x2=2  1x3=3
+2x1=2  2x2=4  2x3=6
+3x1=3  3x2=6  3x3=9</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 1</h4>
+<p>اطبع جدول الضرب من 1 لـ 10.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+for i in range(1, 11):
+    for j in range(1, 11):
+        print(f"{i*j:4}", end="")
+    print()
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين 2</h4>
+<p>احسب مجموع الأرقام من 1 لـ 100.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+total = 0
+for i in range(1, 101):
+    total += i
+print("المجموع =", total)  # 5050
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(7)">← السابق</button>
+<button onclick="showLesson(9)">التالي ←</button>
+</div>
+`,
+
+// الدرس 10: Lists
+`
+<div class="card">
+<h2>📋 القوائم Lists</h2>
+
+<h3>عمل قائمة</h3>
+<pre><code>colors = ["أحمر", "أزرق", "أخضر", "أصفر"]
+numbers = [1, 2, 3, 4, 5]
+mixed = ["أحمد", 25, True, 3.14]
+empty = []
+
+print(colors)
+print(numbers)
+print(mixed)
+print(empty)</code><span class="code-label">Python</span></pre>
+<div class="output">['أحمر', 'أزرق', 'أخضر', 'أصفر']
+[1, 2, 3, 4, 5]
+['أحمد', 25, True, 3.14]
+[]</div>
+
+<h3>الوصول للعناصر</h3>
+<pre><code>colors = ["أحمر", "أزرق", "أخضر", "أصفر"]
+
+print(colors[0])       # أحمر
+print(colors[-1])      # أصفر
+print(colors[1:3])     # ['أزرق', 'أخضر']
+print(len(colors))     # 4</code></pre>
+
+<h3>تعديل القائمة</h3>
+<pre><code>colors = ["أحمر", "أزرق"]
+
+colors.append("أخضر")     # إضافة في الآخر
+colors.insert(0, "أصفر")  # إضافة في مكان معين
+colors[1] = "بنفسجي"      # تعديل عنصر
+
+print(colors)</code></pre>
+<div class="output">['أصفر', 'بنفسجي', 'أخضر']</div>
+
+<h3>حذف العناصر</h3>
+<pre><code>colors = ["أحمر", "أزرق", "أخضر", "أصفر"]
+
+colors.remove("أزرق")    # حذف بالاسم
+colors.pop(0)            # حذف بالرقم
+del colors[0]            # حذف بالرقم
+
+print(colors)</code></pre>
+
+<h3>دوال مهمة</h3>
+<pre><code>numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+
+print(sorted(numbers))  # ترتيب تصاعدي
+print(numbers.sort())   # ترتيب في مكانها
+numbers.reverse()       # عكس الترتيب
+print(numbers.count(1)) # عدد التكرارات
+print(sum(numbers))     # المجموع
+print(max(numbers))     # الأكبر
+print(min(numbers))     # الأصغر</code></pre>
+
+<h3>List Comprehension</h3>
+<pre><code># طريقة عادية
+squares = []
+for i in range(5):
+    squares.append(i ** 2)
+
+# طريقة مختصرة
+squares = [i ** 2 for i in range(5)]
+
+print(squares)</code></pre>
+<div class="output">[0, 1, 4, 9, 16]</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعمل قائمة فيها أسماء 5 أشخاص، وابحث عن اسم معين، وأضف اسم جديد.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+names = ["أحمد", "محمد", "سارة", "فاطمة", "علي"]
+
+# البحث
+if "سارة" in names:
+    print("سارة موجودة")
+
+# إضافة
+names.append("خالد")
+print(names)
+
+# عدد الأسماء
+print("العدد:", len(names))
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(8)">← السابق</button>
+<button onclick="showLesson(10)">التالي ←</button>
+</div>
+`,
+
+// الدرس 11: Dictionaries
+`
+<div class="card">
+<h2>📖 القواميس Dictionaries</h2>
+
+<h3>عمل قاموس</h3>
+<pre><code>student = {
+    "name": "أحمد",
+    "age": 25,
+    "grade": "A",
+    "city": "القاهرة"
+}
+
+print(student)
+print(student["name"])
+print(student["age"])</code><span class="code-label">Python</span></pre>
+<div class="output">{'name': 'أحمد', 'age': 25, 'grade': 'A', 'city': 'القاهرة'}
+أحمد
+25</div>
+
+<h3>تعديل القاموس</h3>
+<pre><code>student = {"name": "أحمد", "age": 25}
+
+student["age"] = 26          # تعديل
+student["city"] = "القاهرة"  # إضافة
+del student["age"]           # حذف
+
+print(student)</code></pre>
+<div class="output">{'name': 'أحمد', 'city': 'القاهرة'}</div>
+
+<h3>دوال مهمة</h3>
+<pre><code>student = {"name": "أحمد", "age": 25, "grade": "A"}
+
+print(student.keys())    # dict_keys(['name', 'age', 'grade'])
+print(student.values())  # dict_values(['أحمد', 25, 'A'])
+print(student.items())   # dict_items([('name', 'أحمد'), ...])
+
+# التحقق من وجود مفتاح
+if "name" in student:
+    print("المفتاح موجود")
+
+# القيمة الافتراضية
+print(student.get("city", "غير محدد"))</code></pre>
+
+<h3>التجول في القاموس</h3>
+<pre><code>student = {"name": "أحمد", "age": 25, "grade": "A"}
+
+for key, value in student.items():
+    print(f"{key}: {value}")</code></pre>
+<div class="output">name: أحمد
+age: 25
+grade: A</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعمل قاموس فيه بيانات 3 طلاب، وابحث عن معلومات طالب معين.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+students = {
+    "أحمد": {"age": 20, "grade": "A"},
+    "سارة": {"age": 22, "grade": "B"},
+    "محمد": {"age": 21, "grade": "A"}
+}
+
+name = input("أدخل اسم الطالب: ")
+
+if name in students:
+    info = students[name]
+    print(f"الاسم: {name}")
+    print(f"السن: {info['age']}")
+    print(f"التقدير: {info['grade']}")
+else:
+    print("الطالب غير موجود")
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(9)">← السابق</button>
+<button onclick="showLesson(11)">التالي ←</button>
+</div>
+`,
+
+// الدرس 12: Functions
+`
+<div class="card">
+<h2>⚙️ الدوال Functions</h2>
+
+<h3>عمل دالة</h3>
+<pre><code>def greet():
+    print("مرحبًا يا صديق")
+
+greet()
+greet()</code><span class="code-label">Python</span></pre>
+<div class="output">مرحبًا يا صديق
+مرحبًا يا صديق</div>
+
+<h3>دالة بمعاملات</h3>
+<pre><code>def greet(name):
+    print(f"مرحبًا {name}")
+
+greet("أحمد")
+greet("سارة")</code></pre>
+<div class="output">مرحبًا أحمد
+مرحبًا سارة</div>
+
+<h3>دالة بقيمة إرجاع</h3>
+<pre><code>def add(a, b):
+    return a + b
+
+result = add(5, 3)
+print(result)</code></pre>
+<div class="output">8</div>
+
+<h3>قيمة افتراضية</h3>
+<pre><code>def greet(name, greeting="مرحبًا"):
+    print(f"{greeting} {name}")
+
+greet("أحمد")
+greet("سارة", "أهلًا")</code></pre>
+<div class="output">مرحبًا أحمد
+أهلًا سارة</div>
+
+<h3>معاملات غير محددة</h3>
+<pre><code>def add_all(*numbers):
+    return sum(numbers)
+
+print(add_all(1, 2, 3))      # 6
+print(add_all(1, 2, 3, 4))  # 10</code></pre>
+<div class="output">6
+10</div>
+
+<h3>دالة lambda</h3>
+<pre><code>square = lambda x: x ** 2
+print(square(5))  # 25
+
+add = lambda a, b: a + b
+print(add(3, 4))  # 7</code></pre>
+<div class="output">25
+7</div>
+
+<h3>أمثلة عملية</h3>
+<pre><code># فحص إذا كان العدد أولي
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5)+1):
+        if n % i == 0:
+            return False
+    return True
+
+print(is_prime(7))   # True
+print(is_prime(10))  # False
+
+# حساب المضروب
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n-1)
+
+print(factorial(5))  # 120</code></pre>
+<div class="output">True
+False
+120</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعمل دالة تحسب المسافة بين نقطتين.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+import math
+
+def distance(x1, y1, x2, y2):
+    return math.sqrt((x2-x1)**2 + (y2-y1)**2)
+
+print(distance(0, 0, 3, 4))  # 5.0
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(10)">← السابق</button>
+<button onclick="showLesson(12)">التالي ←</button>
+</div>
+`,
+
+// الدرس 13: الملفات
+`
+<div class="card">
+<h2>📁 التعامل مع الملفات Files</h2>
+
+<h3>كتابة ملف</h3>
+<pre><code>with open("test.txt", "w", encoding="utf-8") as f:
+    f.write("مرحبًا يا بايثون\\n")
+    f.write("سطر تاني")</code><span class="code-label">Python</span></pre>
+
+<h3>قراءة ملف</h3>
+<pre><code>with open("test.txt", "r", encoding="utf-8") as f:
+    content = f.read()
+    print(content)</code></pre>
+<div class="output">مرحبًا يا بايثون
+سطر تاني</div>
+
+<h3>قراءة سطر سطر</h3>
+<pre><code>with open("test.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())</code></pre>
+
+<h3>إضافة لملف موجود</h3>
+<pre><code>with open("test.txt", "a", encoding="utf-8") as f:
+    f.write("\\nسطر جديد")</code></pre>
+
+<h3>أوضاع الملفات</h3>
+<table>
+<tr><th>الوضع</th><th>الوصف</th></tr>
+<tr><td>r</td><td>قراءة</td></tr>
+<tr><td>w</td><td>كتابة (يمسح القديم)</td></tr>
+<tr><td>a</td><td>إضافة</td></tr>
+<tr><td>r+</td><td>قراءة وكتابة</td></tr>
+<tr><td>x</td><td>إنشاء جديد</td></tr>
+</table>
+
+<h3>التعامل مع JSON</h3>
+<pre><code>import json
+
+# كتابة
+data = {"name": "أحمد", "age": 25}
+with open("data.json", "w") as f:
+    json.dump(data, f, ensure_ascii=False)
+
+# قراءة
+with open("data.json", "r") as f:
+    loaded = json.load(f)
+    print(loaded)</code></pre>
+<div class="output">{'name': 'أحمد', 'age': 25}</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعمل برنامج يحفظ أسماء الطلاب في ملف ويقرأها.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+# حفظ
+students = ["أحمد", "سارة", "محمد"]
+with open("students.txt", "w", encoding="utf-8") as f:
+    for name in students:
+        f.write(name + "\\n")
+
+# قراءة
+with open("students.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(11)">← السابق</button>
+<button onclick="showLesson(13)">التالي ←</button>
+</div>
+`,
+
+// الدرس 14: معالجة الأخطاء
+`
+<div class="card">
+<h2>🛡️ معالجة الأخطاء Error Handling</h2>
+
+<h3>try except</h3>
+<pre><code>try:
+    num = int(input("أدخل رقم: "))
+    print("الرقم =", num)
+except ValueError:
+    print("إدخال غير صحيح!")</code><span class="code-label">Python</span></pre>
+
+<h3>أنواع الأخطاء</h3>
+<table>
+<tr><th>الخطأ</th><th>السبب</th></tr>
+<tr><td>ValueError</td><td>قيمة غير صحيحة</td></tr>
+<tr><td>TypeError</td><td>نوع بيانات خاطئ</td></tr>
+<tr><td>IndexError</td><td>رقم فهرس خارج النطاق</td></tr>
+<tr><td>KeyError</td><td>مفتاح غير موجود</td></tr>
+<tr><td>FileNotFoundError</td><td>ملف غير موجود</td></tr>
+<tr><td>ZeroDivisionError</td><td>القسمة على صفر</td></tr>
+<tr><td>AttributeError</td><td>خاصية غير موجودة</td></tr>
+<tr><td>ImportError</td><td>مكتبة غير موجودة</td></tr>
+</table>
+
+<h3>try except finally</h3>
+<pre><code>try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("لا يمكن القسمة على صفر")
+finally:
+    print("هذا السطر بيتنفذ دائمًا")</code></pre>
+<div class="output">لا يمكن القسمة على صفر
+هذا السطر بيتنفذ دائمًا</div>
+
+<h3>else و raise</h3>
+<pre><code>def check_age(age):
+    if age < 0:
+        raise ValueError("العمر لا يكون سالبًا")
+    return age
+
+try:
+    check_age(-5)
+except ValueError as e:
+    print("خطأ:", e)</code></pre>
+<div class="output">خطأ: العمر لا يكون سالبًا</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعمل آلة حاسبة بيتمسك فيها الخطأ لو المستخدم كتب حرف.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+try:
+    num1 = float(input("الرقم الأول: "))
+    num2 = float(input("الرقم الثاني: "))
+    result = num1 / num2
+    print("النتيجة:", result)
+except ValueError:
+    print("إدخال غير صحيح")
+except ZeroDivisionError:
+    print("لا يمكن القسمة على صفر")
+finally:
+    print("شكرًا لاستخدام الآلة الحاسبة")
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(12)">← السابق</button>
+<button onclick="showLesson(14)">التالي ←</button>
+</div>
+`,
+
+// الدرس 15: OOP
+`
+<div class="card">
+<h2>🏗️ البرمجة الكائنية OOP</h2>
+
+<h3>عمل كلاس</h3>
+<pre><code>class Student:
+    def __init__(self, name, age, grade):
+        self.name = name
+        self.age = age
+        self.grade = grade
+
+    def introduce(self):
+        print(f"اسمي {self.name} وعمري {self.age}")
+
+    def study(self):
+        print(f"{self.name} بيذاكر {self.grade}")
+
+# إنشاء كائن
+s1 = Student("أحمد", 25, "بايثون")
+s1.introduce()
+s1.study()</code><span class="code-label">Python</span></pre>
+<div class="output">اسمي أحمد وعمري 25
+أحمد بيذاكر بايثون</div>
+
+<h3>الوراثة Inheritance</h3>
+<pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        print(f"{self.name} بيطلع صوت")
+
+class Dog(Animal):
+    def speak(self):
+        print(f"{self.name} بينبح: ووف ووف")
+
+class Cat(Animal):
+    def speak(self):
+        print(f"{self.name} بينياو: مياو مياو")
+
+dog = Dog("ريكس")
+cat = Cat("لوسي")
+
+dog.speak()
+cat.speak()</code></pre>
+<div class="output">ريكس بينبح: ووف ووف
+لوسي بينياو: مياو مياو</div>
+
+<h3>الكبسولة Encapsulation</h3>
+<pre><code>class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.__balance = balance  # خاص
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def withdraw(self, amount):
+        if amount <= self.__balance:
+            self.__balance -= amount
+        else:
+            print("رصيد غير كافي")
+
+    def get_balance(self):
+        return self.__balance
+
+acc = BankAccount("أحمد", 1000)
+acc.deposit(500)
+acc.withdraw(200)
+print("الرصيد:", acc.get_balance())</code></pre>
+<div class="output">الرصيد: 1300</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعمل كلاس Car فيه العلامة واللون والسرعة.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+class Car:
+    def __init__(self, brand, color, speed=0):
+        self.brand = brand
+        self.color = color
+        self.speed = speed
+
+    def accelerate(self, amount):
+        self.speed += amount
+        print(f"السرعة: {self.speed} كم/س")
+
+    def brake(self, amount):
+        self.speed = max(0, self.speed - amount)
+        print(f"السرعة: {self.speed} كم/س")
+
+    def honk(self):
+        print(f"{self.brand} بيصفّر: بيب بيب!")
+
+car = Car("تويوتا", "أحمر")
+car.accelerate(60)
+car.honk()
+car.brake(20)
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(13)">← السابق</button>
+<button onclick="showLesson(15)">التالي ←</button>
+</div>
+`,
+
+// الدرس 16: المكتبات
+`
+<div class="card">
+<h2>📚 المكتبات والموديولات Libraries</h2>
+
+<h3>استيراد مكتبات</h3>
+<pre><code># طريقة 1
+import math
+print(math.sqrt(16))
+
+# طريقة 2
+from math import sqrt
+print(sqrt(16))
+
+# طريقة 3
+import math as m
+print(m.pi)
+
+# طريقة 4
+from math import *
+print(pi)</code><span class="code-label">Python</span></pre>
+<div class="output">4.0
+4.0
+3.141592653589793
+3.141592653589793</div>
+
+<h3>مكتبات مدمجة مهمة</h3>
+<table>
+<tr><th>المكتبة</th><th>الاستخدام</th></tr>
+<tr><td>math</td><td>العمليات الرياضية</td></tr>
+<tr><td>random</td><td>الأرقام العشوائية</td></tr>
+<tr><td>datetime</td><td>التاريخ والوقت</td></tr>
+<tr><td>os</td><td>التعامل مع النظام</td></tr>
+<tr><td>json</td><td>التعامل مع JSON</td></tr>
+<tr><td>re</td><td>التعبيرات النمطية</td></tr>
+<tr><td>collections</td><td>هياكل بيانات متقدمة</td></tr>
+<tr><td>itertools</td><td>أدوات التكرار</td></tr>
+<tr><td>sys</td><td>إعدادات النظام</td></tr>
+<tr><td>time</td><td>الوقت والتأخير</td></tr>
+</table>
+
+<h3>أمثلة سريعة</h3>
+<pre><code># random
+import random
+print(random.randint(1, 100))
+print(random.choice(["أ", "ب", "ج"]))
+
+# datetime
+from datetime import datetime
+now = datetime.now()
+print(now.strftime("%Y-%m-%d %H:%M"))
+
+# time
+import time
+print("الوقت الحالي:", time.time())</code></pre>
+
+<h3>مكتبات خارجية مهمة</h3>
+<table>
+<tr><th>المكتبة</th><th>الاستخدام</th></tr>
+<tr><td>requests</td><td>طلبات الإنترنت</td></tr>
+<tr><td>pandas</td><td>تحليل البيانات</td></tr>
+<tr><td>numpy</td><td>الحسابات العلمية</td></tr>
+<tr><td>matplotlib</td><td>الرسوم البيانية</td></tr>
+<tr><td>flask</td><td>تطوير المواقع</td></tr>
+<tr><td>pygame</td><td>تطوير الألعاب</td></tr>
+<tr><td>tkinter</td><td>واجهات المستخدم</td></tr>
+<tr><td>beautifulsoup</td><td>استخراج بيانات من المواقع</td></tr>
+</table>
+
+<div class="tip">
+لتثبيت مكتبة خارجية استخدم: pip install requests
+</div>
+</div>
+
+<div class="exercise">
+<h4>🏋️ تمرين</h4>
+<p>اعمل لعبة تخمين رقم عشوائي.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+import random
+
+secret = random.randint(1, 100)
+tries = 0
+
+while True:
+    guess = int(input("تخمين: "))
+    tries += 1
+
+    if guess < secret:
+        print("أكبر!")
+    elif guess > secret:
+        print("أصغر!")
+    else:
+        print(f"صحيح! احتجت {tries} محاولة")
+        break
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(14)">← السابق</button>
+<button onclick="showLesson(16)">التالي ←</button>
+</div>
+`,
+
+// الدرس 17: مشاريع
+`
+<div class="card">
+<h2>🚀 مشاريع عملية</h2>
+<p>هنا هتعمل مشاريع حقيقية تجمع كل اللي اتعلمتها.</p>
+
+<h3>مشروع 1: آلة حاسبة كاملة</h3>
+<pre><code>def calculator():
+    print("=== الآلة الحاسبة ===")
+    print("1. جمع")
+    print("2. طرح")
+    print("3. ضرب")
+    print("4. قسمة")
+
+    choice = input("اختار: ")
+    a = float(input("الرقم الأول: "))
+    b = float(input("الرقم الثاني: "))
+
+    if choice == "1":
+        print("=", a + b)
+    elif choice == "2":
+        print("=", a - b)
+    elif choice == "3":
+        print("=", a * b)
+    elif choice == "4":
+        if b != 0:
+            print("=", a / b)
+        else:
+            print("لا يمكن القسمة على صفر")
+
+calculator()</code><span class="code-label">Python</span></pre>
+
+<h3>مشروع 2: نظام إدارة طلاب</h3>
+<pre><code>students = []
+
+def add_student():
+    name = input("اسم الطالب: ")
+    age = int(input("العمر: "))
+    grade = float(input("الدرجة: "))
+    students.append({"name": name, "age": age, "grade": grade})
+    print("تمت الإضافة ✅")
+
+def show_students():
+    if not students:
+        print("مفيش طلاب")
+        return
+    for s in students:
+        print(f"{s['name']} - {s['age']} سنة - {s['grade']}")
+
+def average():
+    if students:
+        avg = sum(s['grade'] for s in students) / len(students)
+        print(f"المتوسط: {avg:.1f}")
+
+while True:
+    print("\\n1. إضافة")
+    print("2. عرض")
+    print("3. المتوسط")
+    print("4. خروج")
+
+    choice = input("اختار: ")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        show_students()
+    elif choice == "3":
+        average()
+    elif choice == "4":
+        break</code></pre>
+
+<h3>مشروع 3: لعبة حجر ورقة مقص</h3>
+<pre><code>import random
+
+choices = ["حجر", "ورقة", "مقص"]
+
+def play():
+    player = input("اختار (حجر/ورقة/مقص): ")
+    computer = random.choice(choices)
+
+    print(f"الكمبيوتر: {computer}")
+
+    if player == computer:
+        print("تعادل!")
+    elif (player == "حجر" and computer == "مقص") or \\
+         (player == "ورقة" and computer == "حجر") or \\
+         (player == "مقص" and computer == "ورقة"):
+        print("أنت كسبت! 🎉")
+    else:
+        print("الكمبيوتر كسب! 🤖")
+
+while True:
+    play()
+    if input("تلعب تاني؟ (نعم/لا): ") == "لا":
+        break</code></pre>
+</div>
+
+<div class="exercise">
+<h4>🏋️ مشروع تحدي</h4>
+<p>اعمل برنامج لإدارة مصاريفك الشهرية.</p>
+<button class="btn-show" onclick="this.nextElementSibling.style.display='block'">
+    اضغط لعرض الحل
+</button>
+<div class="solution">
+expenses = []
+
+def add_expense():
+    name = input("اسم المصروف: ")
+    amount = float(input("المبلغ: "))
+    category = input("التصنيف: ")
+    expenses.append({
+        "name": name,
+        "amount": amount,
+        "category": category
+    })
+    print("تمت الإضافة ✅")
+
+def show_expenses():
+    total = 0
+    for e in expenses:
+        print(f"{e['name']} - {e['amount']} - {e['category']}")
+        total += e['amount']
+    print(f"الإجمالي: {total}")
+
+def category_report():
+    categories = {}
+    for e in expenses:
+        cat = e['category']
+        categories[cat] = categories.get(cat, 0) + e['amount']
+    for cat, total in categories.items():
+        print(f"{cat}: {total}")
+
+while True:
+    print("1. إضافة مصروف")
+    print("2. عرض")
+    print("3. تقرير بالتصنيف")
+    print("4. خروج")
+
+    c = input("اختار: ")
+    if c == "1": add_expense()
+    elif c == "2": show_expenses()
+    elif c == "3": category_report()
+    elif c == "4": break
+</div>
+</div>
+
+<div class="nav-btns">
+<button onclick="showLesson(15)">← السابق</button>
+<button onclick="showQuiz()">الاختبار النهائي ←</button>
+</div>
+`,
+
+// الدرس 18: الاختبار
+`
+<div class="card">
+<h2>📝 الاختبار النهائي</h2>
+<p>اختبر معلوماتك في بايثون بـ 10 أسئلة.</p>
+<div class="progress-bar">
+    <div class="progress-fill" id="quizProgress" style="width:0%"></div>
+</div>
+<p id="quizScore">النتيجة: 0 / 10</p>
+
+<div id="quizArea"></div>
+
+<div class="nav-btns">
+<button onclick="showLesson(16)">← العودة للدروس</button>
+<button onclick="startQuiz()">🔄 إعادة الاختبار</button>
+</div>
+</div>
+`,
+
+];
+
+// ==================== عرض الدروس ====================
+
+function showLesson(index){
+    $("content").innerHTML = lessons[index];
+
+    const items = document.querySelectorAll(".lesson-item");
+    items.forEach((item,i)=>{
+        item.classList.toggle("active", i===index);
+    });
+
+    $("sidebar").classList.remove("open");
+    window.scrollTo(0,0);
+}
+
+function showQuiz(){
+    showLesson(lessons.length-1);
+    startQuiz();
+}
+
+// ==================== الاختبار ====================
+
+const quizQuestions = [
+    {
+        q: "ما ناتج print(5 + 3)؟",
+        options: ["53", "8", "15", "Error"],
+        correct: 1
+    },
+    {
+        q: "ما نوع البيانات: x = \"hello\"؟",
+        options: ["int", "float", "str", "bool"],
+        correct: 2
+    },
+    {
+        q: "ما ناتج print(2 ** 3)؟",
+        options: ["6", "5", "8", "9"],
+        correct: 2
+    },
+    {
+        q: "أي دالة بتستخدم لإدخال البيانات؟",
+        options: ["print", "input", "len", "type"],
+        correct: 1
+    },
+    {
+        q: "ما ناتج print(len(\"Python\"))؟",
+        options: ["5", "6", "7", "Error"],
+        correct: 1
+    },
+    {
+        q: "أي رمز يمثل باقي القسمة؟",
+        options: ["/", "//", "%", "**"],
+        correct: 2
+    },
+    {
+        q: "ما ناتج print(type(3.14))؟",
+        options: ["int", "float", "str", "bool"],
+        correct: 1
+    },
+    {
+        q: "إيه هو range(0, 5)؟",
+        options: ["0,1,2,3,4,5", "0,1,2,3,4", "1,2,3,4,5", "0,1,2,3,4,5,6"],
+        correct: 1
+    },
+    {
+        q: "إزاي نعمل دالة في بايثون؟",
+        options: ["function greet()", "def greet():", "func greet()", "make greet()"],
+        correct: 1
+    },
+    {
+        q: "ما ناتج print(\"hello\".upper())؟",
+        options: ["HELLO", "Hello", "hello", "Error"],
+        correct: 0
+    }
+];
+
+let quizIndex = 0;
+let quizScoreVal = 0;
+
+function startQuiz(){
+    quizIndex = 0;
+    quizScoreVal = 0;
+    $("quizScore").textContent = "النتيجة: 0 / 10";
+    $("quizProgress").style.width = "0%";
+    showQuizQuestion();
+}
+
+function showQuizQuestion(){
+    if(quizIndex >= quizQuestions.length){
+        $("quizArea").innerHTML = `
+            <div class="card" style="text-align:center;">
+                <h2>🏆 النتيجة النهائية</h2>
+                <h1 style="font-size:60px;color:#b794ff;">${quizScoreVal} / 10</h1>
+                <p style="font-size:20px;">
+                    ${quizScoreVal === 10 ? "🔥 ممتاز! إنت محترف بايثون" :
+                      quizScoreVal >= 7 ? "👏 كويس جدًا! اكمل التعلم" :
+                      quizScoreVal >= 5 ? "💪 مستواك متوسط، راجع الدروس" :
+                      "📚 راجع الدروس من الأول"}
+                </p>
+                <button class="btn-show" onclick="startQuiz()">إعادة الاختبار</button>
+            </div>
+        `;
+        return;
+    }
+
+    const q = quizQuestions[quizIndex];
+
+    let html = `
+        <div class="card">
+            <h3>السؤال ${quizIndex+1} من ${quizQuestions.length}</h3>
+            <p style="font-size:18px;margin:16px 0;">${q.q}</p>
+    `;
+
+    q.options.forEach((opt,i)=>{
+        html += `<button class="quiz-option" onclick="checkQuizAnswer(${i})">${opt}</button>`;
+    });
+
+    html += `
+            <div class="quiz-feedback" id="feedback"></div>
+        </div>
+    `;
+
+    $("quizArea").innerHTML = html;
+}
+
+function checkQuizAnswer(index){
+    const q = quizQuestions[quizIndex];
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach(b=>b.disabled = true);
+
+    buttons[q.correct].classList.add("correct");
+
+    if(index === q.correct){
+        quizScoreVal++;
+        $("feedback").textContent = "✅ إجابة صحيحة!";
+        $("feedback").style.background = "#0d4a2e";
+        $("feedback").style.color = "#34d399";
+    }else{
+        buttons[index].classList.add("wrong");
+        $("feedback").textContent = "❌ إجابة خاطئة";
+        $("feedback").style.background = "#4a1d2e";
+        $("feedback").style.color = "#fb7185";
+    }
+
+    $("feedback").style.display = "block";
+
+    $("quizScore").textContent = "النتيجة: "+quizScoreVal+" / 10";
+    $("quizProgress").style.width = ((quizIndex+1)/quizQuestions.length*100)+"%";
+
+    setTimeout(()=>{
+        quizIndex++;
+        showQuizQuestion();
+    }, 1500);
+}
+
+// ==================== البداية ====================
+
+showLesson(0);
+
+</script>
+
+</body>
 </html>
