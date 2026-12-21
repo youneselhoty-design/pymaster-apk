@@ -1,0 +1,250 @@
+name: Build PyMaster APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout files
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Create Android Project
+        run: |
+          mkdir -p build_app/www
+          if [ -f "index.html" ]; then
+            cp index.html build_app/www/index.html
+          elif [ -f "python-course.html" ]; then
+            cp python-course.html build_app/www/index.html
+          else
+            echo "index.html not found!"
+            exit 1
+          fi
+          cd build_app
+          npm init -y
+          npm install @capacitor/core@6.0.0 @capacitor/cli@6.0.0 @capacitor/android@6.0.0
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.pymaster.app",
+            "appName": "PyMaster",
+            "webDir": "www"
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Generate Neon Python Android Icons
+        run: |
+          cat << 'EOF' > make-android-icons.js
+          const fs = require("fs");
+          const path = require("path");
+          const zlib = require("zlib");
+
+          function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+          function smoothAlpha(dist, aa) { return clamp(0.5 - dist / aa, 0, 1); }
+          function sdRoundBox(px, py, cx, cy, hx, hy, r) {
+            const dx = Math.abs(px - cx) - (hx - r);
+            const dy = Math.abs(py - cy) - (hy - r);
+            return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - r;
+          }
+          function blueSnakeDist(u, v) {
+            const cross = Math.min(
+              sdRoundBox(u, v, 0, 0, 0.90, 1.90, 0.46),
+              sdRoundBox(u, v, 0, 0, 1.90, 0.90, 0.46)
+            );
+            const head = sdRoundBox(u, v, 0, -1.46, 0.90, 0.44, 0.38);
+            const neck = sdRoundBox(u, v, 0.45, -0.96, 0.45, 0.46, 0.12);
+            const body = sdRoundBox(u, v, -0.50, -0.475, 1.40, 0.425, 0.25);
+            const tail = sdRoundBox(u, v, -1.46, 0, 0.44, 0.90, 0.32);
+            return Math.max(cross, Math.min(head, neck, body, tail));
+          }
+          function mix(c, r, g, b, a) {
+            c[0] = c[0] * (1 - a) + r * a;
+            c[1] = c[1] * (1 - a) + g * a;
+            c[2] = c[2] * (1 - a) + b * a;
+          }
+
+          function sampleIcon(x, y, aa, mode) {
+            let bgA = 1;
+            let dBg = -1;
+            if (mode === "square") {
+              dBg = sdRoundBox(x, y, 0, 0, 0.92, 0.92, 0.24);
+              bgA = smoothAlpha(dBg, aa);
+            } else if (mode === "round") {
+              dBg = Math.hypot(x, y) - 0.94;
+              bgA = smoothAlpha(dBg, aa);
+            }
+            if (bgA <= 0) return [0, 0, 0, 0];
+
+            const t = clamp((x + y + 2) / 4, 0, 1);
+            const glow = clamp(1 - Math.hypot(x, y) * 0.85, 0, 1);
+            const c = [
+              14 + 26 * (1 - t) + 38 * glow * glow,
+              12 + 16 * (1 - t) + 20 * glow * glow,
+              38 + 50 * (1 - t) + 82 * glow * glow
+            ];
+
+            if (mode !== "fg") {
+              const dRim = Math.abs(dBg + 0.03) - 0.018;
+              const rimA = smoothAlpha(dRim, aa) * 0.9;
+              if (rimA > 0) {
+                mix(c, 183 * t, 245 * (1 - t) + 148 * t, 212 * (1 - t) + 255 * t, rimA);
+              }
+            }
+
+            const scale = mode === "fg" ? 3.8 : 2.85;
+            const u = x * scale;
+            const v = y * scale;
+            const saa = aa * scale;
+
+            const dShadow = Math.min(
+              blueSnakeDist(u - 0.07, v - 0.09),
+              blueSnakeDist(-(u - 0.07), -(v - 0.09))
+            );
+            const shA = smoothAlpha(dShadow, saa * 2.2) * 0.45;
+            if (shA > 0) mix(c, 4, 4, 12, shA);
+
+            const bA = smoothAlpha(blueSnakeDist(u, v), saa);
+            if (bA > 0) {
+              const bt = clamp((u + v + 3) / 4, 0, 1);
+              mix(c, 56 * (1 - bt) + 37 * bt, 215 * (1 - bt) + 99 * bt, 248 * (1 - bt) + 235 * bt, bA);
+              const eyeB = smoothAlpha(Math.hypot(u + 0.42, v + 1.46) - 0.16, saa);
+              if (eyeB > 0) mix(c, 255, 255, 255, eyeB);
+            }
+
+            const yA = smoothAlpha(blueSnakeDist(-u, -v), saa);
+            if (yA > 0) {
+              const yt = clamp((u + v - 1) / 4 + 0.5, 0, 1);
+              mix(c, 255, 228 * (1 - yt) + 165 * yt, 75 * (1 - yt) + 18 * yt, yA);
+              const eyeY = smoothAlpha(Math.hypot(u - 0.42, v - 1.46) - 0.16, saa);
+              if (eyeY > 0) mix(c, 255, 255, 255, eyeY);
+            }
+
+            return [c[0], c[1], c[2], bgA * 255];
+          }
+
+          function renderRGBA(size, mode) {
+            const buf = Buffer.alloc(size * size * 4);
+            const aa = (2 / size) * 1.15;
+            const offsets = [0.25, 0.75];
+            for (let iy = 0; iy < size; iy++) {
+              for (let ix = 0; ix < size; ix++) {
+                let r = 0, g = 0, b = 0, a = 0;
+                for (const sy of offsets) {
+                  for (const sx of offsets) {
+                    const px = ((ix + sx) / size) * 2 - 1;
+                    const py = ((iy + sy) / size) * 2 - 1;
+                    const s = sampleIcon(px, py, aa, mode);
+                    r += s[0]; g += s[1]; b += s[2]; a += s[3];
+                  }
+                }
+                const idx = (iy * size + ix) * 4;
+                buf[idx] = Math.round(clamp(r / 4, 0, 255));
+                buf[idx + 1] = Math.round(clamp(g / 4, 0, 255));
+                buf[idx + 2] = Math.round(clamp(b / 4, 0, 255));
+                buf[idx + 3] = Math.round(clamp(a / 4, 0, 255));
+              }
+            }
+            return buf;
+          }
+
+          const crcTable = new Uint32Array(256);
+          for (let n = 0; n < 256; n++) {
+            let c = n;
+            for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            crcTable[n] = c >>> 0;
+          }
+          function crc32(buf) {
+            let c = 0xFFFFFFFF;
+            for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+            return (c ^ 0xFFFFFFFF) >>> 0;
+          }
+          function pngChunk(type, data) {
+            const len = Buffer.alloc(4);
+            len.writeUInt32BE(data.length, 0);
+            const td = Buffer.concat([Buffer.from(type, "ascii"), data]);
+            const crc = Buffer.alloc(4);
+            crc.writeUInt32BE(crc32(td), 0);
+            return Buffer.concat([len, td, crc]);
+          }
+          function encodePNG(size, rgba) {
+            const ihdr = Buffer.alloc(13);
+            ihdr.writeUInt32BE(size, 0);
+            ihdr.writeUInt32BE(size, 4);
+            ihdr[8] = 8;
+            ihdr[9] = 6;
+            const raw = Buffer.alloc(size * (1 + size * 4));
+            for (let y = 0; y < size; y++) {
+              const row = y * (1 + size * 4);
+              raw[row] = 0;
+              rgba.copy(raw, row + 1, y * size * 4, (y + 1) * size * 4);
+            }
+            return Buffer.concat([
+              Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+              pngChunk("IHDR", ihdr),
+              pngChunk("IDAT", zlib.deflateSync(raw)),
+              pngChunk("IEND", Buffer.alloc(0))
+            ]);
+          }
+
+          const resDir = path.join("build_app", "android", "app", "src", "main", "res");
+          const densities = [
+            { folder: "mipmap-mdpi", size: 48, fg: 108 },
+            { folder: "mipmap-hdpi", size: 72, fg: 162 },
+            { folder: "mipmap-xhdpi", size: 96, fg: 216 },
+            { folder: "mipmap-xxhdpi", size: 144, fg: 324 },
+            { folder: "mipmap-xxxhdpi", size: 192, fg: 432 }
+          ];
+
+          for (const d of densities) {
+            const dir = path.join(resDir, d.folder);
+            fs.mkdirSync(dir, { recursive: true });
+            fs.writeFileSync(path.join(dir, "ic_launcher.png"), encodePNG(d.size, renderRGBA(d.size, "square")));
+            fs.writeFileSync(path.join(dir, "ic_launcher_round.png"), encodePNG(d.size, renderRGBA(d.size, "round")));
+            fs.writeFileSync(path.join(dir, "ic_launcher_foreground.png"), encodePNG(d.fg, renderRGBA(d.fg, "fg")));
+          }
+
+          const adaptiveXml = '<?xml version="1.0" encoding="utf-8"?>\n' +
+            '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n' +
+            '    <background android:drawable="@android:color/black"/>\n' +
+            '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n' +
+            '</adaptive-icon>\n';
+
+          const anyDpi = path.join(resDir, "mipmap-anydpi-v26");
+          fs.mkdirSync(anyDpi, { recursive: true });
+          fs.writeFileSync(path.join(anyDpi, "ic_launcher.xml"), adaptiveXml);
+          fs.writeFileSync(path.join(anyDpi, "ic_launcher_round.xml"), adaptiveXml);
+          console.log("Android icons ready!");
+          EOF
+          node make-android-icons.js
+
+      - name: Build APK
+        run: |
+          cd build_app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../PyMaster.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PyMaster-Android-APK
+          path: PyMaster.apk
